@@ -21,6 +21,7 @@ public class Shooter {
     private State shooterState = State.RUNNING;
     public double targetVelocity, hoodAngle;
     public boolean gateConfirmed = false;
+    public double fixedHoodAngle = 0.8;
 
     public Shooter(HardwareMap hardwareMap, ShooterSettings settings) {
         this.settings = settings;
@@ -40,7 +41,7 @@ public class Shooter {
             ///calculam target vel si angle cu interpolarile
             if (!Globals.FAILSAFE_MODE) {
                 targetVelocity = optimalVelocity(distance_from_goal);
-                hoodAngle = optimalAngle(distance_from_goal);
+                hoodAngle = fixedHoodAngle;
             } else {
                 targetVelocity = settings.failsafeVel;
                 hoodAngle = settings.failsafeHoodAngle;
