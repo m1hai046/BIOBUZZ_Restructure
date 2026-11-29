@@ -4,9 +4,15 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Drive {
 
+    public Drive drive;
+
+    public Drive(HardwareMap hardwareMap){
+
+    }
     public void pedro_RC(Follower follower, Gamepad gamepad1) {
         follower.manual(
                 -gamepad1.left_stick_y,

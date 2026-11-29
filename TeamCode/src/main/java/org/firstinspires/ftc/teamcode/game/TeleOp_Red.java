@@ -1,0 +1,37 @@
+package org.firstinspires.ftc.teamcode.game;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.methods.Globals;
+import org.firstinspires.ftc.teamcode.methods.KeyMaps;
+import org.firstinspires.ftc.teamcode.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.systems.Drive;
+
+@TeleOp(name = "TeleOp_Red", group = "TeleOp")
+public class TeleOp_Red extends LinearOpMode {
+
+    public MiniDash miniDash;
+    public KeyMaps keyMaps;
+    public Drive drive;
+
+    @Override
+    public void runOpMode() throws InterruptedException {
+        Globals.alliance = Globals.Alliance.RED;
+        Globals.faze = Globals.FAZE.TELEOP;
+
+        miniDash = new MiniDash(hardwareMap);
+        drive = new Drive(hardwareMap);
+        keyMaps = new KeyMaps(miniDash);
+
+
+        waitForStart();
+        while (opModeIsActive() && !isStopRequested()){
+
+            keyMaps.handleControls(gamepad1, gamepad2);
+            drive.pedro_RC(miniDash.follower, gamepad1);
+            miniDash.update();
+            miniDash.updateTelemetry(telemetry);
+        }
+    }
+}

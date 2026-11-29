@@ -7,8 +7,8 @@ import dev.frozenmilk.dairy.cachinghardware.CachingDcMotor;
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 
 public class FlywheelMotor {
-    public ShooterSettings settings;
-    public double targetVelocity = 0;
+    private final ShooterSettings settings;
+    private double targetVelocity, currentVelocity;
     private final CachingDcMotorEx motor_shooter;
 
     public FlywheelMotor(HardwareMap hardwareMap, ShooterSettings settings) {
@@ -17,18 +17,18 @@ public class FlywheelMotor {
 
         motor_shooter.setZeroPowerBehavior(CachingDcMotor.ZeroPowerBehavior.FLOAT);
         motor_shooter.setMode(CachingDcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        motor_shooter.setDirection(CachingDcMotor.Direction.FORWARD);
+        motor_shooter.setDirection(settings.motorReversed
+                ? CachingDcMotor.Direction.REVERSE
+                : CachingDcMotor.Direction.FORWARD);
         motor_shooter.setCachingTolerance(0.001);
-    }
-
-    public void stop(){
-        motor_shooter.setPower(0);
     }
 
     public void update(double velocity, double voltage){
         targetVelocity = velocity;
+        currentVelocity = motor_shooter.getVelocity();
+        if (targetVelocity <= 0) { motor_shooter.setPower(0); return;}
 
-        double error = targetVelocity - motor_shooter.getVelocity();
+        double error = targetVelocity - currentVelocity;
         double voltageScaling = settings.nominalVoltage / voltage;
 
         double proportional = (settings.kP * error);
@@ -41,7 +41,19 @@ public class FlywheelMotor {
         motor_shooter.setPower(pow);
     }
 
+    public void stop(){
+        targetVelocity = 0;
+        motor_shooter.setPower(0);
+    }
+
     public boolean isReady(){
-        return Math.abs(targetVelocity - motor_shooter.getVelocity()) <= settings.maxError;
+        return targetVelocity>0 && Math.abs(targetVelocity - currentVelocity) <= settings.maxErrorVel;
+    }
+
+    public double getVelocity(){
+         return currentVelocity;
+    }
+    public double getTargetVelocity(){
+        return targetVelocity;
     }
 }

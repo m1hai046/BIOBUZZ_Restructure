@@ -24,6 +24,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     /// VARIABILE INTAKE
     public static double powIntake = 0.8;
     public static double powReverse = -1;
+    public static double powIntakeCancel = 0.3;
     public double powOff = 0;
 
     /// VARIABILE AMPERAJ
@@ -35,6 +36,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     /// VARIABILE TRANSFER
     public static double powTransferCollect = 0.5; /// gate  inchis
     public static double powTransferShoot = 0.5;   ///gate deschis
+    public static double powTransferCancel = -0.4;
 
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MINT"));
@@ -60,6 +62,10 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     public void shoot(){
         motorIntake.setPower(powIntake);
         motorTransfer.setPower(powTransferShoot);
+    }
+    public void cancelShoot(){
+        motorIntake.setPower(powIntakeCancel);
+        motorTransfer.setPower(powTransferCancel);
     }
 
     ///METODE RAMPA

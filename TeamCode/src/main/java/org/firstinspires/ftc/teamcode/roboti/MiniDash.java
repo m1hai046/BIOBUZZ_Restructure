@@ -1,0 +1,142 @@
+package org.firstinspires.ftc.teamcode.roboti;
+
+import com.bylazar.configurables.annotations.Configurable;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.lynx.LynxModule;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.methods.PoseStorage;
+import org.firstinspires.ftc.teamcode.methods.RobotMethods;
+import org.firstinspires.ftc.teamcode.methods.RobotTelemetry;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
+import org.firstinspires.ftc.teamcode.systems.shooter.ShooterSettings;
+import org.firstinspires.ftc.teamcode.systems.turret.Turret;
+import org.firstinspires.ftc.teamcode.systems.turret.TurretSettings;
+
+import java.util.List;
+
+@Configurable
+public class MiniDash {
+    public static ShooterSettings shooterSettings = new ShooterSettings();
+    public static TurretSettings turretSettings = new TurretSettings();
+    public Follower follower;
+    public IntakeTransfer intakeTransfer;
+    public Shooter shooter;
+    public Turret turret;
+    public VoltageSensor voltageSensor;
+    public RobotMethods robotMethods;
+    public RobotTelemetry robotTelemetry = new RobotTelemetry();
+    private final List<LynxModule> hubs;
+    private final ElapsedTime voltageTimer = new ElapsedTime();
+    private double voltage = 12.0;
+
+
+    public MiniDash(HardwareMap hardwareMap){
+        hubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : hubs){
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
+        intakeTransfer = new IntakeTransfer(hardwareMap);
+        turret = new Turret(hardwareMap, turretSettings);
+        shooter = new Shooter(hardwareMap, shooterSettings);
+        voltageSensor = hardwareMap.voltageSensor.iterator().next();
+        robotMethods = new RobotMethods(intakeTransfer, shooter);
+
+        follower = Constants.create(hardwareMap);
+
+        follower.setPose(PoseStorage.lastPose);
+
+    }
+
+    public void update(){
+        for (LynxModule hub : hubs) {
+            hub.clearBulkCache();
+        }
+        follower.update();
+
+        Pose currentPose = follower.pose();
+        if (voltageTimer.milliseconds() > 200){
+            voltage = voltageSensor.getVoltage();
+            voltageTimer.reset();
+        }
+
+        turret.updateTurret(
+                currentPose.x(),
+                currentPose.y(),
+                currentPose.heading()
+        );
+        shooter.updateShooter(
+                currentPose.x(),
+                currentPose.y(),
+                currentPose.heading(),
+                voltage,
+                turret.isReady()
+        );
+        robotMethods.runStateMachine();
+    }
+
+    public void updateTelemetry(Telemetry telemetry) {
+        Pose currentPose = follower.pose();
+        robotTelemetry.robot(telemetry, robotMethods.robotState, voltage);
+        robotTelemetry.shooter(telemetry, "shooter_polen", shooter, currentPose);
+        robotTelemetry.turret(telemetry, "turela_polen", turret);
+        robotTelemetry.intakeTransfer(telemetry, intakeTransfer);
+        robotTelemetry.pose(telemetry, currentPose);
+        robotTelemetry.update(telemetry);
+    }
+
+    static {
+        // ---------- SHOOTER ----------
+        shooterSettings.motorName = "MSHT";
+        shooterSettings.gateName = "Gate";
+        shooterSettings.hoodName = "Reglaj";
+        shooterSettings.gateAnalogName = "TODO";      // numele analog gate
+        shooterSettings.motorReversed = false;        // false->forward
+
+        shooterSettings.kP = 0.005;
+        shooterSettings.kV = 0.00036;
+        shooterSettings.kS = 0.12;
+        shooterSettings.maxErrorVel = 100;            // SHOOT_TOLERANCE (ticks/s)
+        shooterSettings.nominalVoltage = 12.0;
+
+        shooterSettings.gateOpen = 0.8;
+        shooterSettings.gateClosed = 0.54;
+        shooterSettings.shootTimeMs = 800;            // SHOOT_TIME
+        shooterSettings.cancelTimeMs = 300;           // cancel shoot time
+        shooterSettings.gateOpenVolts = 0;            // de măsurat
+        shooterSettings.gateToleranceVolts = 0;       // de măsurat (ex. 0.1)
+
+        shooterSettings.minHoodPos = 0.8;
+        shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
+        shooterSettings.minShooterVel = 1370.0;
+        shooterSettings.maxShooterVel = 1530.0;
+
+        shooterSettings.failsafeVel = 1420.0;
+        shooterSettings.failsafeHoodAngle = 0.8;
+        shooterSettings.shooterOffset = -1.811;
+
+        // ---------- TURRET ----------
+        turretSettings.servo1Name = "Turela_left";
+        turretSettings.servo2Name = "Turela_right";
+        turretSettings.servoAnalogName = "TODO";      // numele din config Control Hub
+
+        turretSettings.maxErrorDeg = 2.0;             // de tunat
+        turretSettings.minAngleDeg = -170.0;
+        turretSettings.maxAngleDeg = 180.0;
+        turretSettings.minPos = 0.07;
+        turretSettings.maxPos = 0.96;
+        turretSettings.voltsAtMin = 0;                // de măsurat la -170°
+        turretSettings.voltsAtMax = 0;                // de măsurat la 180°
+
+        turretSettings.turretOffset = -1.811;
+        turretSettings.failsafe_position = 0.5025;
+        turretSettings.centerOffset = -3.0;
+    }
+}

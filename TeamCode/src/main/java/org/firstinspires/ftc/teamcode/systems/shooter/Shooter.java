@@ -13,44 +13,98 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 public class Shooter {
 
-    public ElapsedTime shootTimer;
+    public ElapsedTime shootTimer, cancelTimer;
     public FlywheelMotor flywheelMotor;
     public CachingServo gate, hood;
     public AnalogInput gate_encoder;
     public ShooterSettings settings;
+    private State shooterState = State.RUNNING;
     public double targetVelocity, hoodAngle;
+    public boolean gateConfirmed = false;
 
-    public Shooter(HardwareMap hardwareMap, ShooterSettings settings){
+    public Shooter(HardwareMap hardwareMap, ShooterSettings settings) {
         this.settings = settings;
         flywheelMotor = new FlywheelMotor(hardwareMap, settings);
         gate = new CachingServo(hardwareMap.get(Servo.class, settings.gateName));
         hood = new CachingServo(hardwareMap.get(Servo.class, settings.hoodName));
         gate_encoder = hardwareMap.get(AnalogInput.class, settings.gateAnalogName);
         shootTimer = new ElapsedTime();
+        cancelTimer = new ElapsedTime();
     }
 
-    public void update_shooter(double x, double y, double heading, double voltage){
-        ///luam distanta de la goal
-        double distance_from_goal = GoalPose.getDistanceFromGoal(y, x, heading, settings.shooterOffset);
+    public void updateShooter(double x, double y, double heading, double voltage, boolean turretReady) {
+        if (shooterState != State.STOPPED) {
+            ///luam distanta de la goal
+            double distance_from_goal = GoalPose.getDistanceFromGoal(x, y, heading, settings.shooterOffset);
 
-        ///calculam target vel si angle cu interpolarile
-        if (!Globals.FAILSAFE_MODE) {
-            targetVelocity = optimalRpm(distance_from_goal);
-            hoodAngle = optimalAngle(distance_from_goal);
-        }
-        else {
-            targetVelocity = settings.failsafeVel;
-            hoodAngle = settings.failsafeHoodAngle;
+            ///calculam target vel si angle cu interpolarile
+            if (!Globals.FAILSAFE_MODE) {
+                targetVelocity = optimalVelocity(distance_from_goal);
+                hoodAngle = optimalAngle(distance_from_goal);
+            } else {
+                targetVelocity = settings.failsafeVel;
+                hoodAngle = settings.failsafeHoodAngle;
+            }
+
+            ///dam putere la shooter si pos la hood
+            flywheelMotor.update(targetVelocity, voltage);
+            hood.setPosition(hoodAngle);
         }
 
-        ///dam putere la shooter si pos la hood
-        flywheelMotor.update(targetVelocity, voltage);
-        hood.setPosition(hoodAngle);
+        switch (shooterState) {
+
+            case RUNNING:
+                closeGate();
+                gateConfirmed=false;
+                break;
+
+            case OPENING:
+                if(flywheelMotor.isReady() && turretReady){
+                        openGate();
+                        shooterState = State.FEEDING;
+                }
+                break;
+
+            case FEEDING:
+                if (!gateConfirmed){
+                if (isGateOpen() && turretReady){
+                    gateConfirmed=true;
+                }
+                }
+                else {
+                    shootTimer.reset();
+                    shooterState = State.SHOOTING;
+                }
+                break;
+
+            case SHOOTING:
+                if(!turretReady){
+                    cancelTimer.reset();
+                    shooterState = State.PAUSED;
+                }
+                else {
+                    if (shootTimer.milliseconds() > settings.shootTimeMs) {
+                        shooterState = State.RUNNING;
+                    }
+                }
+                break;
+
+            case PAUSED:
+                if(cancelTimer.milliseconds() > settings.cancelTimeMs){
+                    shooterState = State.RUNNING;
+                }
+                break;
+
+            case STOPPED:
+                flywheelMotor.stop();
+                closeGate();
+                break;
+        }
     }
 
 
-    ///astia de modif ca sunt la fel mereu (asta pt 2 shootere)
-    public double optimalRpm(double dist) {
+    /// astia de modif ca sunt la fel mereu (asta pt 2 shootere)
+    public double optimalVelocity(double dist) {
         double rpm = -0.000333333 * Math.pow(dist, 4)
                 + 0.05 * Math.pow(dist, 3)
                 - 2.56667 * Math.pow(dist, 2)
@@ -64,4 +118,44 @@ public class Shooter {
         return Utils.clamp(angle, settings.minHoodPos, settings.maxHoodPos);
     }
 
+    public void openGate() {
+        gate.setPosition(settings.gateOpen);
+    }
+
+    public void closeGate() {
+        gate.setPosition(settings.gateClosed);
+    }
+
+    public double getGateVoltage() {
+        return gate_encoder.getVoltage();
+    }
+
+    public boolean isGateOpen() {
+        return Math.abs(gate_encoder.getVoltage() - settings.gateOpenVolts) < settings.gateToleranceVolts;
+    }
+
+    public void requestShot() { if (!isBusy()) shooterState = State.OPENING; }
+    public void spinUp() { shooterState = State.RUNNING; }
+    public void stop()   { shooterState = State.STOPPED; }
+
+    public boolean isBusy() {
+        return  shooterState == State.OPENING ||
+                shooterState == State.FEEDING ||
+                shooterState == State.SHOOTING ||
+                shooterState == State.PAUSED;
+    }
+
+    public State getState() {
+        return shooterState;
+    }
+
+
+    public enum State {
+        RUNNING, ///flywheel pornit, gate inchis
+        OPENING, ///verif flywheel+turela si trece in feeding
+        FEEDING, ///gate confirmat deschis + turela in parametrii care trece in shooting cand e ok
+        SHOOTING, ///da shoot si daca turela nu mai e ready trece in paused
+        PAUSED, ///cancel shoot
+        STOPPED
+    }
 }
