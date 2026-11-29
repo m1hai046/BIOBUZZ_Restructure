@@ -115,7 +115,8 @@ public class Shooter {
 
     public double optimalAngle(double dist) {
         double angle = 0 * dist + 0.8;
-        return Utils.clamp(angle, settings.minHoodPos, settings.maxHoodPos);
+//        return Utils.clamp(angle, settings.minHoodPos, settings.maxHoodPos);
+        return 0.8;
     }
 
     public void openGate() {

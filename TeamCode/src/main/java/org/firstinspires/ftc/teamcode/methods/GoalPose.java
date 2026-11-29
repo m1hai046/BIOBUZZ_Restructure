@@ -9,7 +9,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class GoalPose {
     public static double midLine = 70.7;
     public static Pose infGoal = new Pose(57, 52);
-    public static Pose supGoal = new Pose(59, 97);
+    public static Pose supGoal = new Pose(56, 97);
 
     public static Pose getGoal(double y) {
         return (y < midLine) ? infGoal : supGoal;
