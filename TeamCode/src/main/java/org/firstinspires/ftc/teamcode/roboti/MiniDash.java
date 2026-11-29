@@ -97,7 +97,7 @@ public class MiniDash {
         shooterSettings.motorName = "MSHT";
         shooterSettings.gateName = "Gate";
         shooterSettings.hoodName = "Reglaj";
-        shooterSettings.gateAnalogName = "TODO";      // numele analog gate
+        shooterSettings.gateAnalogName = "Servo_gate_analog";
         shooterSettings.motorReversed = false;        // false->forward
 
         shooterSettings.kP = 0.005;
@@ -110,8 +110,8 @@ public class MiniDash {
         shooterSettings.gateClosed = 0.54;
         shooterSettings.shootTimeMs = 800;            // SHOOT_TIME
         shooterSettings.cancelTimeMs = 300;           // cancel shoot time
-        shooterSettings.gateOpenVolts = 0;            // de măsurat
-        shooterSettings.gateToleranceVolts = 0;       // de măsurat (ex. 0.1)
+        shooterSettings.gateOpenVolts = 2.015;
+        shooterSettings.gateToleranceVolts = 0.1;       // de măsurat (ex. 0.1)
 
         shooterSettings.minHoodPos = 0.8;
         shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
@@ -125,15 +125,15 @@ public class MiniDash {
         // ---------- TURRET ----------
         turretSettings.servo1Name = "Turela_left";
         turretSettings.servo2Name = "Turela_right";
-        turretSettings.servoAnalogName = "TODO";      // numele din config Control Hub
+        turretSettings.servoAnalogName = "Servo_turela_analog";
 
-        turretSettings.maxErrorDeg = 2.0;             // de tunat
-        turretSettings.minAngleDeg = -170.0;
+        turretSettings.maxErrorDeg = 10.0;             // de tunat
+        turretSettings.minAngleDeg = -180.0;
         turretSettings.maxAngleDeg = 180.0;
-        turretSettings.minPos = 0.07;
+        turretSettings.minPos = 0.045;
         turretSettings.maxPos = 0.96;
-        turretSettings.voltsAtMin = 0;                // de măsurat la -170°
-        turretSettings.voltsAtMax = 0;                // de măsurat la 180°
+        turretSettings.voltsAtMin = 0.318;
+        turretSettings.voltsAtMax = 2.952;
 
         turretSettings.turretOffset = -1.811;
         turretSettings.failsafe_position = 0.5025;

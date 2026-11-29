@@ -41,7 +41,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MINT"));
         motorTransfer = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MTR"));
-        rampa = new CachingServo(hardwareMap.get(Servo.class, "flower"));
+        rampa = new CachingServo(hardwareMap.get(Servo.class, "Rampa"));
         motorIntake.setDirection(CachingDcMotorEx.Direction.REVERSE);
         motorTransfer.setDirection(CachingDcMotorEx.Direction.FORWARD);
     }
@@ -65,7 +65,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     }
     public void cancelShoot(){
         motorIntake.setPower(powIntakeCancel);
-        motorTransfer.setPower(powTransferCancel);
+        motorTransfer.setPower(powOff);
     }
 
     ///METODE RAMPA
