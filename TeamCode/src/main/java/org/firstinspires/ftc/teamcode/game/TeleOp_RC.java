@@ -8,8 +8,8 @@ import org.firstinspires.ftc.teamcode.methods.KeyMaps;
 import org.firstinspires.ftc.teamcode.roboti.MiniDash;
 import org.firstinspires.ftc.teamcode.systems.Drive;
 
-@TeleOp(name = "TeleOp_Red", group = "TeleOp")
-public class TeleOp_Red extends LinearOpMode {
+@TeleOp(name = "TeleOp_RC", group = "TeleOp")
+public class TeleOp_RC extends LinearOpMode {
 
     public MiniDash miniDash;
     public KeyMaps keyMaps;
@@ -17,8 +17,7 @@ public class TeleOp_Red extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        Globals.alliance = Globals.Alliance.RED;
-        Globals.faze = Globals.FAZE.TELEOP;
+        Globals.faze = Globals.FAZE.TELEOP; // Globals.alliance nu mai e setat aici → rămâne null în telemetrie
 
         miniDash = new MiniDash(hardwareMap);
         drive = new Drive(hardwareMap);

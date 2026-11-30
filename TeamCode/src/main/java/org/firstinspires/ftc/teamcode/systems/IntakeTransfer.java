@@ -36,7 +36,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     /// VARIABILE TRANSFER
     public static double powTransferCollect = 0.5; /// gate  inchis
     public static double powTransferShoot = 0.5;   ///gate deschis
-    public static double powTransferCancel = -0.4;
+    // powTransferCancel (-0.4) scos: nu era folosit, cancelShoot() oprește transferul (powOff)
 
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MINT"));

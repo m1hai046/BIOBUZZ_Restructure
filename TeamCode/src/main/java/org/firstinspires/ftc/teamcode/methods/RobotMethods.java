@@ -64,4 +64,10 @@ public class RobotMethods {
                 break;
         }
     }
+
+    /// anulare manuală (G1 B): shooter → RUNNING (gate închis, flywheel rămâne pornit), robot → INTAKE
+    public void cancelShoot(){
+        shooter.spinUp();
+        robotState = RobotStates.INTAKE;
+    }
 }

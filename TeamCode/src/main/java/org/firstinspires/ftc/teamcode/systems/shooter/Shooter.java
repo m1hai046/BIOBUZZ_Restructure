@@ -13,7 +13,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 
 public class Shooter {
 
-    public ElapsedTime shootTimer, cancelTimer;
+    public ElapsedTime shootTimer, cancelTimer, openTimer; // openTimer: cât stă în OPENING+FEEDING (vs openTimeoutMs)
     public FlywheelMotor flywheelMotor;
     public CachingServo gate, hood;
     public AnalogInput gate_encoder;
@@ -31,6 +31,7 @@ public class Shooter {
         gate_encoder = hardwareMap.get(AnalogInput.class, settings.gateAnalogName);
         shootTimer = new ElapsedTime();
         cancelTimer = new ElapsedTime();
+        openTimer = new ElapsedTime();
     }
 
     public void updateShooter(double x, double y, double heading, double voltage, boolean turretReady) {
@@ -60,6 +61,7 @@ public class Shooter {
                 break;
 
             case OPENING:
+                if (openTimedOut()) break; // flywheel/turela n-au fost gata la timp → renunță
                 if(flywheelMotor.isReady() && turretReady){
                         openGate();
                         shooterState = State.FEEDING;
@@ -67,6 +69,7 @@ public class Shooter {
                 break;
 
             case FEEDING:
+                if (openTimedOut()) break; // gate-ul nu s-a confirmat deschis la timp → renunță
                 if (!gateConfirmed){
                 if (isGateOpen() && turretReady){
                     gateConfirmed=true;
@@ -136,7 +139,23 @@ public class Shooter {
         return Math.abs(gate_encoder.getVoltage() - settings.gateOpenVolts) < settings.gateToleranceVolts;
     }
 
-    public void requestShot() { if (!isBusy()) shooterState = State.OPENING; }
+    /// plasa de siguranta: daca OPENING+FEEDING dureaza prea mult, inchide gate-ul si revine in RUNNING
+    private boolean openTimedOut() {
+        if (openTimer.milliseconds() > settings.openTimeoutMs) {
+            closeGate();
+            shooterState = State.RUNNING;
+            return true;
+        }
+        return false;
+    }
+
+    /// pornește tragerea; timer-ul de timeout pornește o singură dată, aici
+    public void requestShot() {
+        if (!isBusy()) {
+            openTimer.reset();
+            shooterState = State.OPENING;
+        }
+    }
     public void spinUp() { shooterState = State.RUNNING; }
     public void stop()   { shooterState = State.STOPPED; }
 

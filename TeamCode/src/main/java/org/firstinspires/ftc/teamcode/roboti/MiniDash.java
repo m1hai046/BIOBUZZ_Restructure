@@ -110,6 +110,7 @@ public class MiniDash {
         shooterSettings.gateClosed = 0.54;
         shooterSettings.shootTimeMs = 800;            // SHOOT_TIME
         shooterSettings.cancelTimeMs = 300;           // cancel shoot time
+        shooterSettings.openTimeoutMs = 1500;         // max OPENING+FEEDING, apoi renunta (de tunat)
         shooterSettings.gateOpenVolts = 2.015;
         shooterSettings.gateToleranceVolts = 0.1;       // de măsurat (ex. 0.1)
 

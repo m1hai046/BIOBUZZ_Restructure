@@ -49,7 +49,7 @@ public class KeyMaps {
 
         //daca ramane blocat in shoot
         if (cur1.b && !prev1.b) {
-            robotM.robotState = RobotMethods.RobotStates.INTAKE;
+            robotM.cancelShoot(); // anulează și shooter-ul (gate închis), nu doar starea robotului
         }
 
         // rampa
