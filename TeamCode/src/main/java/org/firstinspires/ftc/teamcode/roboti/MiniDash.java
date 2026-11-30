@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.methods.Globals;
 import org.firstinspires.ftc.teamcode.methods.PoseStorage;
 import org.firstinspires.ftc.teamcode.methods.RobotMethods;
 import org.firstinspires.ftc.teamcode.methods.RobotTelemetry;
@@ -49,8 +50,8 @@ public class MiniDash {
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         robotMethods = new RobotMethods(intakeTransfer, shooter);
 
+        Globals.FAILSAFE_MODE = false;
         follower = Constants.create(hardwareMap);
-
         follower.setPose(PoseStorage.lastPose);
 
     }
@@ -128,7 +129,7 @@ public class MiniDash {
         turretSettings.servo2Name = "Turela_right";
         turretSettings.servoAnalogName = "Servo_turela_analog";
 
-        turretSettings.maxErrorDeg = 10.0;             // de tunat
+        turretSettings.maxErrorDeg = 15.0;             // de tunat
         turretSettings.minAngleDeg = -180.0;
         turretSettings.maxAngleDeg = 180.0;
         turretSettings.minPos = 0.045;
