@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.systems.turret;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 import org.firstinspires.ftc.teamcode.methods.Globals;
 import org.firstinspires.ftc.teamcode.methods.GoalPose;
@@ -24,7 +25,8 @@ public class Turret {
             turretServo.moveTo(settings.failsafe_position);
             return;
         }
-        angle = GoalPose.getAngleFromGoalDeg(x, y, heading, settings.turretOffset) + settings.centerOffset;
+        angle = AngleUnit.normalizeDegrees(
+                GoalPose.getAngleFromGoalDeg(x, y, heading, settings.turretOffset) + settings.centerOffset);
 
         atLimit = angle < settings.minAngleDeg || angle
                 > settings.maxAngleDeg;

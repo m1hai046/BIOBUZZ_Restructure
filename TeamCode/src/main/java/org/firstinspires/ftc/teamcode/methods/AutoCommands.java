@@ -1,0 +1,94 @@
+package org.firstinspires.ftc.teamcode.methods;
+
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
+
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.paths.Path;
+
+import org.firstinspires.ftc.teamcode.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
+
+public class AutoCommands {
+
+    private static MiniDash robot;
+    private static Follower follower;
+    private static IntakeTransfer intake;
+
+    public static void init(MiniDash miniDash) {
+        robot = miniDash;
+        follower = miniDash.follower;
+        intake = miniDash.intakeTransfer;
+    }
+
+    public static Command setState(RobotMethods.RobotStates state) {
+        return instant(() -> robot.robotMethods.robotState = state);
+    }
+
+    public static Command start(double waitMs) {
+        return sequential(
+                instant(() -> {
+                    robot.shooter.spinUp();
+                    intake.rampaUp();
+                    robot.robotMethods.robotState = RobotMethods.RobotStates.DEFAULT;
+                }),
+                waitMs(waitMs)
+        );
+    }
+
+    public static Command rampaUp()   { return instant(() -> intake.rampaUp()); }
+    public static Command rampaDown() { return instant(() -> intake.rampaDown()); }
+
+    public static Command shoot() {
+        return sequential(
+                instant(() -> {
+                    intake.rampaUp();
+                    robot.robotMethods.requestShoot();
+                }),
+                waitUntil(() -> robot.robotMethods.robotState != RobotMethods.RobotStates.SHOOT)
+        );
+    }
+
+    public static Command follow(Path path) {
+        return instant(() -> follower.follow(path));
+    }
+
+    public static Command goTo(Path path) {
+        return sequential(
+                instant(() -> follower.follow(path)),
+                sequential(
+                        waitUntil(() -> !follower.following())
+                )
+        );
+    }
+
+    public static Command goToWithFailsafe(Path path, double failsafeMs) {
+        return race(
+                goTo(path),
+                waitMs(failsafeMs)
+        );
+    }
+
+
+    public static Command collect(Path path, boolean flower, double minMs) {
+        return sequential(
+                instant(() -> {
+                    robot.robotMethods.robotState = RobotMethods.RobotStates.INTAKE;
+                    if (flower) intake.rampaDown();
+                    else intake.rampaUp();
+                    follower.follow(path);
+                }),
+                parallel(
+                        waitMs(minMs),
+                        waitUntil(() -> !follower.following())
+                )
+        );
+    }
+    public static Command collectWithFailsafe(Path path, boolean flower, double minMs, double failsafeMs) {
+        return race(
+                collect(path, flower, minMs),
+                waitMs(failsafeMs)
+        );
+    }
+}
