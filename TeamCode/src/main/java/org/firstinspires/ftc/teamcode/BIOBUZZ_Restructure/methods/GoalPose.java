@@ -9,8 +9,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 @Configurable
 public class GoalPose {
     public static double midLine = 70.7;
-    public static Pose infGoal = new Pose(57, 52);
-    public static Pose supGoal = new Pose(56, 97);
+    public static Pose infGoal = new Pose(60, 52);
+    public static Pose supGoal = new Pose(61, 97);
     public static double goalDepth = 12.04, aimGain = 1.0, maxAimShift = 8.0;
 
     public static Pose getGoal(double y) {

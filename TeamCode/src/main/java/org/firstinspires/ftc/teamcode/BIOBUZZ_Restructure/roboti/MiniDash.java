@@ -139,6 +139,6 @@ public class MiniDash {
 
         turretSettings.turretOffset = -1.811;
         turretSettings.failsafe_position = 0.5025;
-        turretSettings.centerOffset = -6.0;
+        turretSettings.centerOffset = -8.0;
     }
 }
