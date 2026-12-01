@@ -11,6 +11,8 @@ import static org.mockito.Mockito.when;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.FlywheelMotor;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.ShooterSettings;
 import org.junit.Before;
 import org.junit.Test;
 

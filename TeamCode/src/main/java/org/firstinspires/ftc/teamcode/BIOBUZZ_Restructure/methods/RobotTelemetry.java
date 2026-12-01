@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.methods;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods;
 
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
@@ -6,9 +6,9 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
-import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
-import org.firstinspires.ftc.teamcode.systems.turret.Turret;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.Turret;
 
 public class RobotTelemetry {
 

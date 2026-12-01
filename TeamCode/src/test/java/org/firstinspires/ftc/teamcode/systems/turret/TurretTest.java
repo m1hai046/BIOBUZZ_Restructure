@@ -13,8 +13,11 @@ import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.GoalPose;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.GoalPose;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.Turret;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.TurretServo;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.TurretSettings;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;

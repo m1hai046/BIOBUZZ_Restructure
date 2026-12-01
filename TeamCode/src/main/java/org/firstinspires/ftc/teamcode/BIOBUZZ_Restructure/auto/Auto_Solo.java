@@ -1,13 +1,14 @@
-package org.firstinspires.ftc.teamcode.auto.solo;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.methods.AutoCommands;
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.PoseStorage;
-import org.firstinspires.ftc.teamcode.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.AutoCommands;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.PoseStorage;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
 
 @Autonomous(name = "Auto_Solo", group = "Auto")
 public class Auto_Solo extends LinearOpMode {

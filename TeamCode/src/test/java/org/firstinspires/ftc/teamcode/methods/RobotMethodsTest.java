@@ -6,8 +6,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
-import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotMethods;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
 import org.junit.Before;
 import org.junit.Test;
 

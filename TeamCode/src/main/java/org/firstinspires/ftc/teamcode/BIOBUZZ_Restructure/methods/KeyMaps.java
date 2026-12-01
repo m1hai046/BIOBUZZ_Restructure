@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.methods;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
 
 @Configurable
 public class KeyMaps {

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.roboti;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
@@ -9,16 +9,16 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.PoseStorage;
-import org.firstinspires.ftc.teamcode.methods.RobotMethods;
-import org.firstinspires.ftc.teamcode.methods.RobotTelemetry;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.PoseStorage;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotMethods;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotTelemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
-import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
-import org.firstinspires.ftc.teamcode.systems.shooter.ShooterSettings;
-import org.firstinspires.ftc.teamcode.systems.turret.Turret;
-import org.firstinspires.ftc.teamcode.systems.turret.TurretSettings;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.ShooterSettings;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.Turret;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.TurretSettings;
 
 import java.util.List;
 

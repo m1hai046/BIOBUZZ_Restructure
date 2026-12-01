@@ -1,12 +1,12 @@
-package org.firstinspires.ftc.teamcode.game;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.game;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.KeyMaps;
-import org.firstinspires.ftc.teamcode.roboti.MiniDash;
-import org.firstinspires.ftc.teamcode.systems.Drive;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.KeyMaps;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.Drive;
 
 @TeleOp(name = "TeleOp_FC", group = "TeleOp")
 public class TeleOp_FC extends LinearOpMode {

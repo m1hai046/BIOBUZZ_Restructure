@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.GoalPose;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;

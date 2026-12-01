@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.systems.shooter;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter;
 
 import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.hardware.AnalogInput;
@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.GoalPose;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.GoalPose;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 

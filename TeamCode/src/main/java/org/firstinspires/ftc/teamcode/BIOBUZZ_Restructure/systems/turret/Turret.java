@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.systems.turret;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-import org.firstinspires.ftc.teamcode.methods.Globals;
-import org.firstinspires.ftc.teamcode.methods.GoalPose;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.GoalPose;
 
 public class Turret {
 

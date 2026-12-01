@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.systems.shooter;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;

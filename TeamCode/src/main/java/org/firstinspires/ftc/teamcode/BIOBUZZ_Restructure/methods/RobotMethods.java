@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.methods;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods;
 
-import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
-import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
 
 public class RobotMethods {
 

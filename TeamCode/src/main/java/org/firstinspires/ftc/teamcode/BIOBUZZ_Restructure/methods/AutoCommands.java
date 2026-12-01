@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.methods;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
@@ -7,8 +7,8 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.paths.Path;
 
-import org.firstinspires.ftc.teamcode.roboti.MiniDash;
-import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
 
 public class AutoCommands {
 
