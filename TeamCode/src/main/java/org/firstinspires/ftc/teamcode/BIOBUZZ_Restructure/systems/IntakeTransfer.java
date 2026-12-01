@@ -17,7 +17,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
 
     /// VARIABILE RAMPA
     public static double posRampaSus = 0.1;
-    public static double posRampaJos = 0.98;
+    public static double posRampaJos = 0.92;
     public boolean flower = false;
 
 

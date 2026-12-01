@@ -53,7 +53,7 @@ public class KeyMaps {
         }
 
         // rampa
-        if (triggerPressed(cur1.left_trigger, prev1.left_trigger)) {
+        if (cur1.right_stick_button && !prev1.right_stick_button) {
             if (robot.intakeTransfer.flower) {
                 robot.intakeTransfer.rampaUp();
             } else {

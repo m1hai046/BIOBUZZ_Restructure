@@ -99,9 +99,7 @@ public class Shooter {
 
             case PAUSED:
                 if(cancelTimer.milliseconds() > settings.cancelTimeMs){
-                    closeGate();
-                    openTimer.reset();
-                    shooterState = State.OPENING;
+                    shooterState = State.RUNNING;
                 }
                 break;
 
