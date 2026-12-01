@@ -48,7 +48,7 @@ public class KeyMaps {
         }
 
         //daca ramane blocat in shoot
-        if (cur1.b && !prev1.b) {
+        if ((cur1.b && !prev1.b) && shooting) {
             robotM.cancelShoot(); // anulează și shooter-ul (gate închis), nu doar starea robotului
         }
 
@@ -73,6 +73,10 @@ public class KeyMaps {
         // if (cur2.a && !prev2.a) robot.shooter.addVelOffset(-20);
         // if (cur2.right_bumper && !prev2.right_bumper) robot.turret.addDegOffset(-1);
         // if (cur2.left_bumper && !prev2.left_bumper)   robot.turret.addDegOffset(1);
+
+        if (robotM.robotState == RobotMethods.RobotStates.INTAKE && !gamepad1.isRumbling()){
+            gamepad1.rumble(100);
+        }
     }
 
 

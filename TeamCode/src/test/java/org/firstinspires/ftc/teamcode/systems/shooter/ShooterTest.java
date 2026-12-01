@@ -6,6 +6,8 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.qualcomm.robotcore.hardware.AnalogInput;
@@ -17,7 +19,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.methods.Globals;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 /// FSM-ul shooter-ului: RUNNING → OPENING → FEEDING → SHOOTING → RUNNING, plus PAUSED, timeout, STOPPED.
@@ -276,12 +277,32 @@ public class ShooterTest {
     // ---------- PAUSED ----------
 
     @Test
-    public void paused_dupaCancelTime_revineInRunning() {
+    public void paused_dupaCancelTime_treceInOpeningCuGateInchis() {
         ajungiInShooting();
         loop(false);         // → PAUSED
         when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs + 1);
-        loop(true);
-        assertEquals(Shooter.State.RUNNING, shooter.getState());
+        loop(false);
+        assertEquals(Shooter.State.OPENING, shooter.getState());
+        assertTrue(shooter.isBusy());
+        assertEquals(GATE_CLOSED, lastGatePos, EPS);
+        assertFalse("trebuie să reconfirme gate-ul", shooter.gateConfirmed);
+        verify(openTimer, times(2)).reset(); // o dată la requestShot, o dată la reluare
+    }
+
+    @Test
+    public void paused_reluarea_nuEAnulataDeTimeoutulDeLaPrimaDeschidere() {
+        // openTimer-ul simulat: reset() îl aduce la 0
+        final double[] openMs = {0};
+        when(openTimer.milliseconds()).thenAnswer(inv -> openMs[0]);
+        doAnswer(inv -> { openMs[0] = 0; return null; }).when(openTimer).reset();
+
+        ajungiInShooting();
+        openMs[0] = s.openTimeoutMs + 500;  // tragerea + pauza au durat mai mult decât openTimeoutMs
+        loop(false);         // → PAUSED
+        when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs + 1);
+        loop(false);         // → OPENING (openTimer resetat)
+        loop(true);          // turela a revenit
+        assertEquals("nu trebuie să dea timeout", Shooter.State.FEEDING, shooter.getState());
     }
 
     @Test
@@ -293,23 +314,66 @@ public class ShooterTest {
         assertEquals(Shooter.State.PAUSED, shooter.getState());
     }
 
-    @Ignore("bug A1 din PLAN_REFACTOR: în PAUSED gate-ul rămâne deschis. Scoate @Ignore după fix.")
     @Test
-    public void paused_inchideGateul() {
+    public void paused_inchideGateulImediat() {
         ajungiInShooting();
         loop(false);         // → PAUSED
         assertEquals(GATE_CLOSED, lastGatePos, EPS);
+        assertFalse(shooter.gateConfirmed);
+        loop(false);         // rămâne închis cât stă în PAUSED
+        assertEquals(Shooter.State.PAUSED, shooter.getState());
+        assertEquals(GATE_CLOSED, lastGatePos, EPS);
     }
 
-    @Ignore("de decis: reluare automată când turela își revine în PAUSED. Scoate @Ignore după fix.")
     @Test
-    public void paused_turelaIsiRevine_reiaTragerea() {
+    public void paused_turelaIsiRevine_reiaTragereaPanaInShooting() {
         ajungiInShooting();
         loop(false);         // → PAUSED
-        when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs - 1);
-        loop(true);          // turela din nou ready
-        assertTrue(shooter.isBusy());
-        assertFalse("trebuie să reconfirme gate-ul", shooter.gateConfirmed);
+        when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs + 1);
+        loop(true);          // → OPENING
+        loop(true);          // turela + flywheel gata → redeschide gate-ul, FEEDING
+        assertEquals(Shooter.State.FEEDING, shooter.getState());
+        assertEquals(GATE_OPEN, lastGatePos, EPS);
+        loop(true);          // gate-ul (fizic deschis) se confirmă
+        assertTrue(shooter.gateConfirmed);
+        loop(true);          // → SHOOTING, cu timp de tragere nou
+        assertEquals(Shooter.State.SHOOTING, shooter.getState());
+        verify(shootTimer, times(2)).reset();
+    }
+
+    @Test
+    public void paused_turelaNuRevine_asteaptaInOpeningCuGateInchis() {
+        ajungiInShooting();
+        loop(false);         // → PAUSED
+        when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs + 1);
+        loop(false);         // → OPENING
+        loop(false);
+        loop(false);
+        assertEquals(Shooter.State.OPENING, shooter.getState());
+        assertEquals(GATE_CLOSED, lastGatePos, EPS);
+    }
+
+    @Test
+    public void paused_turelaNuRevineLaTimp_renuntaSiRevineInRunning() {
+        ajungiInShooting();
+        loop(false);         // → PAUSED
+        when(cancelTimer.milliseconds()).thenReturn(s.cancelTimeMs + 1);
+        loop(false);         // → OPENING
+        when(openTimer.milliseconds()).thenReturn(s.openTimeoutMs + 1);
+        loop(false);
+        assertEquals(Shooter.State.RUNNING, shooter.getState());
+        assertFalse(shooter.isBusy());
+        assertEquals(GATE_CLOSED, lastGatePos, EPS);
+    }
+
+    @Test
+    public void paused_spinUp_anuleaza() {
+        ajungiInShooting();
+        loop(false);         // → PAUSED
+        shooter.spinUp();    // butonul B
+        loop(false);
+        assertEquals(Shooter.State.RUNNING, shooter.getState());
+        assertEquals(GATE_CLOSED, lastGatePos, EPS);
     }
 
     // ---------- STOPPED / spinUp ----------

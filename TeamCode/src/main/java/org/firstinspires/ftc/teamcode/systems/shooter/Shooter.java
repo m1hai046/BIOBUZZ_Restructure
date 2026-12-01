@@ -48,6 +48,8 @@ public class Shooter {
                 hoodAngle = settings.failsafeHoodAngle;
             }
 
+            ///targetVelocity = targetVelocity + velOffset (din gamepad 2)
+
             ///dam putere la shooter si pos la hood
             flywheelMotor.update(targetVelocity, voltage);
             hood.setPosition(hoodAngle);
@@ -57,7 +59,6 @@ public class Shooter {
 
             case RUNNING:
                 closeGate();
-                gateConfirmed=false;
                 break;
 
             case OPENING:
@@ -84,10 +85,12 @@ public class Shooter {
             case SHOOTING:
                 if(!turretReady){
                     cancelTimer.reset();
+                    closeGate();
                     shooterState = State.PAUSED;
                 }
                 else {
                     if (shootTimer.milliseconds() > settings.shootTimeMs) {
+                        closeGate();
                         shooterState = State.RUNNING;
                     }
                 }
@@ -95,7 +98,9 @@ public class Shooter {
 
             case PAUSED:
                 if(cancelTimer.milliseconds() > settings.cancelTimeMs){
-                    shooterState = State.RUNNING;
+                    closeGate();
+                    openTimer.reset();
+                    shooterState = State.OPENING;
                 }
                 break;
 
@@ -129,6 +134,7 @@ public class Shooter {
 
     public void closeGate() {
         gate.setPosition(settings.gateClosed);
+        gateConfirmed=false;
     }
 
     public double getGateVoltage() {

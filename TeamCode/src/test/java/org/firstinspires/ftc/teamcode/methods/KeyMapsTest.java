@@ -3,7 +3,11 @@ package org.firstinspires.ftc.teamcode.methods;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -17,7 +21,6 @@ import org.firstinspires.ftc.teamcode.systems.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.systems.shooter.Shooter;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 /// Butoanele G1: apăsare = un singur eveniment (rising edge), blocările cât trage, B, rampa, failsafe, reset pose.
@@ -135,12 +138,15 @@ public class KeyMapsTest {
         assertEquals(RobotMethods.RobotStates.INTAKE, rm.robotState);
     }
 
-    @Ignore("bug A3 din PLAN_REFACTOR: B pornește intake-ul și când nu trage. Scoate @Ignore după fix.")
     @Test
     public void b_candNuTrage_nuSchimbaStarea() {
-        rm.robotState = RobotMethods.RobotStates.REVERSE;
-        tap(() -> g1.b = true, () -> g1.b = false);
-        assertEquals(RobotMethods.RobotStates.REVERSE, rm.robotState);
+        for (RobotMethods.RobotStates st : new RobotMethods.RobotStates[]{
+                RobotMethods.RobotStates.DEFAULT, RobotMethods.RobotStates.INTAKE, RobotMethods.RobotStates.REVERSE}) {
+            rm.robotState = st;
+            tap(() -> g1.b = true, () -> g1.b = false);
+            assertEquals(st, rm.robotState);
+        }
+        verify(shooter, never()).spinUp();
     }
 
     // ---------- rampa ----------
@@ -173,5 +179,55 @@ public class KeyMapsTest {
     public void dpadDown_reseteazaPozitia() {
         tap(() -> g1.dpad_down = true, () -> g1.dpad_down = false);
         verify(robot.follower).setPose(PoseStorage.resetPose);
+    }
+
+    // ---------- rumble ----------
+
+    /// gamepad real cu rumble simulat: isRumbling() îl controlăm noi, rumble() nu trimite nimic
+    private Gamepad gamepadCuRumble(boolean[] rumbling) {
+        Gamepad g = spy(new Gamepad());
+        doAnswer(inv -> rumbling[0]).when(g).isRumbling();
+        doNothing().when(g).rumble(anyInt());
+        return g;
+    }
+
+    @Test
+    public void intake_daRumbleDoarCandNuVibreazaDeja() {
+        boolean[] rumbling = {false};
+        Gamepad g = gamepadCuRumble(rumbling);
+        rm.robotState = RobotMethods.RobotStates.INTAKE;
+
+        keyMaps.handleControls(g, g2);
+        verify(g, times(1)).rumble(anyInt());
+
+        rumbling[0] = true;                       // pulsul încă rulează → nu trimite alte comenzi
+        for (int i = 0; i < 50; i++) keyMaps.handleControls(g, g2);
+        verify(g, times(1)).rumble(anyInt());
+
+        rumbling[0] = false;                      // pulsul s-a terminat → următorul
+        keyMaps.handleControls(g, g2);
+        verify(g, times(2)).rumble(anyInt());
+    }
+
+    @Test
+    public void inAfaraIntake_nuDaRumble() {
+        boolean[] rumbling = {false};
+        Gamepad g = gamepadCuRumble(rumbling);
+        for (RobotMethods.RobotStates st : new RobotMethods.RobotStates[]{
+                RobotMethods.RobotStates.DEFAULT, RobotMethods.RobotStates.REVERSE, RobotMethods.RobotStates.SHOOT}) {
+            rm.robotState = st;
+            keyMaps.handleControls(g, g2);
+        }
+        verify(g, never()).rumble(anyInt());
+    }
+
+    @Test
+    public void intakePornitDinButon_daRumbleInAcelasiLoop() {
+        boolean[] rumbling = {false};
+        Gamepad g = gamepadCuRumble(rumbling);
+        g.right_bumper = true;                    // RB → INTAKE
+        keyMaps.handleControls(g, g2);
+        assertEquals(RobotMethods.RobotStates.INTAKE, rm.robotState);
+        verify(g, times(1)).rumble(anyInt());
     }
 }

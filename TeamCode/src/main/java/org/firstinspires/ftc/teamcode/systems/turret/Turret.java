@@ -28,6 +28,10 @@ public class Turret {
         angle = AngleUnit.normalizeDegrees(
                 GoalPose.getAngleFromGoalDeg(x, y, heading, settings.turretOffset) + settings.centerOffset);
 
+        ///angle = angle + angleOffset (din gamepad 2)
+        //settings.maxErrorDeg = settings.maxErrorDeg; + settings.angleOffset;
+
+
         atLimit = angle < settings.minAngleDeg || angle
                 > settings.maxAngleDeg;
         turretServo.setAngle(angle);

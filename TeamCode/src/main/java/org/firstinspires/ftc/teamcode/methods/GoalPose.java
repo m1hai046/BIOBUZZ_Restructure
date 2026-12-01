@@ -30,7 +30,7 @@ public class GoalPose {
 
     public static double getAngleFromGoalDeg( double x, double y, double heading, double offset){
         Pose goalPose = GoalPose.getGoal(y);
-        double target_angle, relative_angle;
+        double target_angle;
         double shooterWorldX = x + (offset * Math.cos(heading));
         double shooterWorldY = y + (offset * Math.sin(heading));
         double aimX = goalPose.x() + getAimShift(shooterWorldX, shooterWorldY, goalPose);
@@ -39,7 +39,7 @@ public class GoalPose {
         target_angle = AngleUnit.normalizeRadians(target_angle);
         heading = AngleUnit.normalizeRadians(heading);
 
-        return relative_angle = Math.toDegrees(AngleUnit.normalizeRadians(target_angle - heading));
+        return Math.toDegrees(AngleUnit.normalizeRadians(target_angle - heading));
     }
 
     public static double getAimShift(double shooterX, double shooterY, Pose goal) {

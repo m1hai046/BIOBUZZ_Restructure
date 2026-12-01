@@ -159,14 +159,15 @@ public class TurretTest {
     }
 
     @Test
-    public void turret_goalInSpateCuCenterOffset_esteLaLimitaSiNuEReady() {
+    public void turret_goalInSpateCuCenterOffset_seNormalizeazaLa174() {
         s.centerOffset = -6;
         Turret t = new Turret(hw, s);
         double gx = GoalPose.infGoal.x(), gy = GoalPose.infGoal.y();
-        volts = voltsForAngle(-180);
-        t.updateTurret(gx + 20, gy, 0);     // goal la ±180°, -6 → în afara [-180, 180]
-        assertTrue(t.atLimit);
-        assertFalse(t.isReady());
+        volts = voltsForAngle(174);
+        t.updateTurret(gx + 20, gy, 0);     // goal la ±180°, -6 → -186° → normalizat 174° (D1)
+        assertEquals(174.0, t.angle, 1e-6);
+        assertFalse(t.atLimit);
+        assertTrue(t.isReady());
     }
 
     @Test
