@@ -21,7 +21,7 @@ public class Auto_Solo extends LinearOpMode {
         Paths_Auto_Solo.buildPoses();
         AutoCommands.init(robot);
         robot.follower.setPose(Paths_Auto_Solo.startPose);
-        robot.intakeTransfer.rampaUp();
+        robot.initAuto(Paths_Auto_Solo.startPose);
 
         Scheduler.reset();
 

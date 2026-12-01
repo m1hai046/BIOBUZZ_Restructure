@@ -56,6 +56,11 @@ public class MiniDash {
 
     }
 
+    public void initAuto(Pose pose){
+        intakeTransfer.rampaUp();
+        turret.updateTurret(pose.x(), pose.y(), pose.heading());
+    }
+
     public void update(){
         for (LynxModule hub : hubs) {
             hub.clearBulkCache();

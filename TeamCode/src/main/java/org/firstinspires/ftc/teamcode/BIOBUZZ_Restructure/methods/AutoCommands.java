@@ -20,6 +20,9 @@ public class AutoCommands {
         robot = miniDash;
         follower = miniDash.follower;
         intake = miniDash.intakeTransfer;
+        robot.shooter.velOffset = 0;
+        robot.turret.angleOffset = 0;
+
     }
 
     public static Command setState(RobotMethods.RobotStates state) {
@@ -52,6 +55,13 @@ public class AutoCommands {
 
     public static Command follow(Path path) {
         return instant(() -> follower.follow(path));
+    }
+
+    public static Command shooterOffset(int x){
+        return instant(() -> robot.shooter.velOffset = x);
+    }
+    public static Command turretOffset(int x){
+        return instant(() -> robot.turret.angleOffset = x);
     }
 
     public static Command goTo(Path path) {

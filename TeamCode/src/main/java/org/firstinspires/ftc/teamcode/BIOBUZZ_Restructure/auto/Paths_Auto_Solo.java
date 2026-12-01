@@ -96,21 +96,25 @@ public class Paths_Auto_Solo {
     public static Command update() {
         return sequential(
                 // preload shoot
+                //AutoCommands.turretOffset(10),
                 AutoCommands.start(2000),
                 AutoCommands.shoot(),
                 //collect garden (în sezon: fix 3200 ms, indiferent de path)
-                AutoCommands.collectWithFailsafe(collectgarden(), false, 3200, 3200),
+                AutoCommands.collectWithFailsafe(collectgarden(), false, 3400, 3600),
+                AutoCommands.turretOffset(-5),
+                AutoCommands.shooterOffset(-20),
                 AutoCommands.goTo(shootgarden()),
                 //shoot garden
                 AutoCommands.shoot(),
                 //collect flower
-                AutoCommands.collectWithFailsafe(collectflower(), true, 2600, 2800),
+                AutoCommands.collectWithFailsafe(collectflower(), true, 3000, 3200),
+                //AutoCommands.shooterOffset(-80),
                 AutoCommands.goTo(shootflower()),
                 //shoot flower
                 AutoCommands.shoot(),
                 //collect flower2
                 AutoCommands.goTo(collectflower2p1()),
-                AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3000, 3500),
+                AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3500, 3800),
                 AutoCommands.goTo(shootflower2()),
                 //shoot flower2
                 AutoCommands.shoot(),
