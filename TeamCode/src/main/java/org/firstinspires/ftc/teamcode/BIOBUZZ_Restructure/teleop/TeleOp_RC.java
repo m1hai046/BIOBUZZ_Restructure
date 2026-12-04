@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.game;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -8,8 +8,8 @@ import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.KeyMaps;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.Drive;
 
-@TeleOp(name = "TeleOp_FC", group = "TeleOp")
-public class TeleOp_FC extends LinearOpMode {
+@TeleOp(name = "TeleOp_RC", group = "TeleOp")
+public class TeleOp_RC extends LinearOpMode {
 
     public MiniDash miniDash;
     public KeyMaps keyMaps;
@@ -25,12 +25,11 @@ public class TeleOp_FC extends LinearOpMode {
 
 
         waitForStart();
-
-        miniDash.initTeleop();///
+        miniDash.initTeleop();
         while (opModeIsActive() && !isStopRequested()){
 
             keyMaps.handleControls(gamepad1, gamepad2);
-            drive.pedro_FC(miniDash.follower, gamepad1);
+            drive.pedro_RC(miniDash.follower, gamepad1);
             miniDash.update();
             miniDash.updateTelemetry(telemetry);
         }

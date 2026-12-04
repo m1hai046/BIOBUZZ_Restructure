@@ -1,8 +1,7 @@
-package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto.solo;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.AutoCommands;

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto.solo;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
