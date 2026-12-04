@@ -47,7 +47,7 @@ public class Paths_Auto_Solo {
         collectflower2p2Start = poseFactory.of(23, 46, 180);
         collectflower2p2 = poseFactory.of(11, 47, 180);
         shootflower2Start = poseFactory.of(11, 47, 180);
-        shootflower2 = poseFactory.of(54, 118, 180);
+        shootflower2 = poseFactory.of(54, 120, 180);
         shootflower2Control1 = poseFactory.of(33.3793, 43.937, 0);
         shootflower2Control2 = poseFactory.of(22, 115, 0);
         park = poseFactory.of(11, 118, 180);
@@ -74,7 +74,7 @@ public class Paths_Auto_Solo {
     }
 
     public static Path collectflower2p1() {
-        return Paths.curve(shootflower, collectflower2p1Control1, collectflower2p1).reverseTangent().with(Constants.foresightConfig.maxPathSpeed.at(0.9));
+        return Paths.curve(shootflower, collectflower2p1Control1, collectflower2p1).reverseTangent().with(Constants.foresightConfig.maxPathSpeed.at(0.85));
     }
 
     public static Path collectflower2p2() {
@@ -96,26 +96,30 @@ public class Paths_Auto_Solo {
     public static Command update() {
         return sequential(
                 // preload shoot
-                //AutoCommands.turretOffset(10),
+                AutoCommands.turretOffset(-3),
                 AutoCommands.start(2000),
                 AutoCommands.shoot(),
                 //collect garden (în sezon: fix 3200 ms, indiferent de path)
-                AutoCommands.collectWithFailsafe(collectgarden(), false, 3400, 3600),
+                AutoCommands.collectWithFailsafe(collectgarden(), false, 3500, 3800),
                 AutoCommands.turretOffset(-5),
                 AutoCommands.shooterOffset(-20),
                 AutoCommands.goTo(shootgarden()),
+                AutoCommands.turretOffset(-12),
+                ///AutoCommands.wait(500),
                 //shoot garden
                 AutoCommands.shoot(),
                 //collect flower
                 AutoCommands.collectWithFailsafe(collectflower(), true, 3000, 3200),
-                //AutoCommands.shooterOffset(-80),
+                AutoCommands.shooterOffset(20),
                 AutoCommands.goTo(shootflower()),
+                ///AutoCommands.wait(500),
                 //shoot flower
                 AutoCommands.shoot(),
                 //collect flower2
                 AutoCommands.goTo(collectflower2p1()),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3500, 3800),
                 AutoCommands.goTo(shootflower2()),
+                ///AutoCommands.wait(500),
                 //shoot flower2
                 AutoCommands.shoot(),
                 //park

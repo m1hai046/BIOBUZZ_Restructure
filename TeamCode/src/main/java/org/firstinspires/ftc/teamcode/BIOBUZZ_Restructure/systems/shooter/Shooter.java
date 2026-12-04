@@ -167,6 +167,12 @@ public class Shooter {
             shooterState = State.OPENING;
         }
     }
+
+    public void overrideShoot() {
+        if (!isBusy()) {
+            shooterState = State.OPENING;
+        }
+    }
     public void spinUp() { shooterState = State.RUNNING; }
     public void stop()   { shooterState = State.STOPPED; }
 

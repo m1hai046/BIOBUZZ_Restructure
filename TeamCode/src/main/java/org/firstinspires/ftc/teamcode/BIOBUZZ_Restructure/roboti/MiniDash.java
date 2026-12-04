@@ -61,6 +61,10 @@ public class MiniDash {
         turret.updateTurret(pose.x(), pose.y(), pose.heading());
     }
 
+    public void initTeleop(){
+        intakeTransfer.rampaUp();
+    }
+
     public void update(){
         for (LynxModule hub : hubs) {
             hub.clearBulkCache();
@@ -122,8 +126,8 @@ public class MiniDash {
 
         shooterSettings.minHoodPos = 0.8;
         shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
-        shooterSettings.minShooterVel = 1370.0;
-        shooterSettings.maxShooterVel = 1480.0;
+        shooterSettings.minShooterVel = 1340.0;
+        shooterSettings.maxShooterVel = 1560.0;
 
         shooterSettings.failsafeVel = 1420.0;
         shooterSettings.failsafeHoodAngle = 0.8;
@@ -143,7 +147,7 @@ public class MiniDash {
         turretSettings.voltsAtMax = 2.952;
 
         turretSettings.turretOffset = -1.811;
-        turretSettings.failsafe_position = 0.5025;
-        turretSettings.centerOffset = -8.0;
+        turretSettings.failsafe_position = 0.28;
+        turretSettings.centerOffset = -90.0;
     }
 }

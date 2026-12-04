@@ -45,6 +45,7 @@ public class AutoCommands {
 
     public static Command shoot() {
         return sequential(
+                waitMs(500),
                 instant(() -> {
                     intake.rampaUp();
                     robot.robotMethods.requestShoot();

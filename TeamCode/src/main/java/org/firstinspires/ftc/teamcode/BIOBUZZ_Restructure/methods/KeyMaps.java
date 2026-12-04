@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
 
@@ -13,6 +14,7 @@ public class KeyMaps {
     private final MiniDash robot;
     private final Gamepad cur1 = new Gamepad(), prev1 = new Gamepad();
     private final Gamepad cur2 = new Gamepad(), prev2 = new Gamepad();
+    private final ElapsedTime timer = new ElapsedTime();
 
     public KeyMaps(MiniDash robot) {
         this.robot = robot;
@@ -44,7 +46,12 @@ public class KeyMaps {
 
         // shoot
         if (triggerPressed(cur1.right_trigger, prev1.right_trigger)) {
+            timer.reset();
             robotM.requestShoot();
+        }
+
+        if(cur1.right_trigger > triggerThreshold && timer.milliseconds() > 500 ){
+            robotM.robotState = RobotMethods.RobotStates.SHOOT;
         }
 
         //daca ramane blocat in shoot

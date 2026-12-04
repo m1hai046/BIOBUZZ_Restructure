@@ -25,6 +25,7 @@ public class TeleOp_RC extends LinearOpMode {
 
 
         waitForStart();
+        miniDash.initTeleop();
         while (opModeIsActive() && !isStopRequested()){
 
             keyMaps.handleControls(gamepad1, gamepad2);
