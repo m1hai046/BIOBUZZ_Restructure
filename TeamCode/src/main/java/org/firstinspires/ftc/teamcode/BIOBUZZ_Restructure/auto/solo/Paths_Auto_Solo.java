@@ -10,6 +10,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.AutoCommands;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotMethods;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Paths_Auto_Solo {
@@ -99,27 +100,26 @@ public class Paths_Auto_Solo {
                 AutoCommands.turretOffset(-3),
                 AutoCommands.start(2000),
                 AutoCommands.shoot(),
-                //collect garden (în sezon: fix 3200 ms, indiferent de path)
+                //collect garden
                 AutoCommands.collectWithFailsafe(collectgarden(), false, 3500, 3800),
                 AutoCommands.turretOffset(-5),
                 AutoCommands.shooterOffset(-20),
                 AutoCommands.goTo(shootgarden()),
                 AutoCommands.turretOffset(-12),
-                ///AutoCommands.wait(500),
                 //shoot garden
                 AutoCommands.shoot(),
                 //collect flower
                 AutoCommands.collectWithFailsafe(collectflower(), true, 3000, 3200),
                 AutoCommands.shooterOffset(20),
                 AutoCommands.goTo(shootflower()),
-                ///AutoCommands.wait(500),
                 //shoot flower
                 AutoCommands.shoot(),
                 //collect flower2
+                ///de adaugat si testat reverse
+                ///AutoCommands.setState(RobotMethods.RobotStates.REVERSE),
                 AutoCommands.goTo(collectflower2p1()),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3500, 3800),
                 AutoCommands.goTo(shootflower2()),
-                ///AutoCommands.wait(500),
                 //shoot flower2
                 AutoCommands.shoot(),
                 //park

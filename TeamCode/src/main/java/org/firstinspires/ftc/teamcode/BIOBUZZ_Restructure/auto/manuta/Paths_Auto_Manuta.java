@@ -95,33 +95,32 @@ public class Paths_Auto_Manuta {
     /// aceeași secvență ca FSM-ul din TehnoZ Solo (case 0..9), scrisă cu AutoCommands
     public static Command update() {
         return sequential(
-                // preload shoot (case 0, 11)
-                AutoCommands.turretOffset(5),
-                AutoCommands.shooterOffset(-20),
+                // preload shoot
+                AutoCommands.turretOffset(-3),
                 AutoCommands.start(2000),
                 AutoCommands.shoot(),
-                // collect garden (case 1, 2: fix 3200 ms)
-                AutoCommands.shooterOffset(-40),
+                // collect garden
                 AutoCommands.collectWithFailsafe(collectgarden(), false, 3200, 3200),
                 AutoCommands.turretOffset(-5),
+                AutoCommands.shooterOffset(-20),
                 AutoCommands.goTo(shootgarden()),
-                // shoot garden (case 12)
+                AutoCommands.turretOffset(-12),
+                // shoot garden
                 AutoCommands.shoot(),
-                // collect flower (case 3, 4)
+                // collect flower
                 AutoCommands.collectWithFailsafe(collectflower(), true, 2600, 2800),
                 AutoCommands.goTo(shootflower()),
-                // shoot flower (case 13)
+                // shoot flower
                 AutoCommands.shoot(),
-                // collect flower2: p1 cu reverse (case 5), p2 cu intake + rampa jos (case 6, 7)
+                // collect flower2
                 AutoCommands.setState(RobotMethods.RobotStates.REVERSE),
                 AutoCommands.goTo(collectflower2p1()),
-                AutoCommands.turretOffset(8),
-                AutoCommands.shooterOffset(0),
+                AutoCommands.turretOffset(-3),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3000, 3500),
                 AutoCommands.goTo(shootflower2()),
-                // shoot flower2 (case 8)
+                // shoot flower2
                 AutoCommands.shoot(),
-                // park (case 9)
+                // park
                 AutoCommands.rampaUp(),
                 AutoCommands.setState(RobotMethods.RobotStates.DEFAULT),
                 AutoCommands.goTo(park())
