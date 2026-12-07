@@ -41,6 +41,14 @@ public class AutoCommands {
     }
 
     public static Command rampaUp()   { return instant(() -> intake.rampaUp()); }
+    public static Command rampaUpDelay(int n)   {
+        return sequential(
+            waitMs(n),
+            rampaUp()
+    );
+    }
+
+
     public static Command rampaDown() { return instant(() -> intake.rampaDown()); }
 
     public static Command shoot() {
@@ -66,6 +74,15 @@ public class AutoCommands {
     }
 
     public static Command goTo(Path path) {
+        return sequential(
+                instant(() -> follower.follow(path)),
+                sequential(
+                        waitUntil(() -> !follower.following())
+                )
+        );
+    }
+
+    public static Command goToDelayRampa(Path path) {
         return sequential(
                 instant(() -> follower.follow(path)),
                 sequential(
