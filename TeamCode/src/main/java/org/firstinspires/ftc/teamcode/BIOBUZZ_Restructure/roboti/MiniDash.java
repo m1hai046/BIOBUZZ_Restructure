@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.Globals;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.PoseStorage;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotMethods;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotTelemetry;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.LimelightTracking;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
@@ -37,6 +38,7 @@ public class MiniDash {
     private final ElapsedTime voltageTimer = new ElapsedTime();
     private double voltage = 12.0;
 
+    private final LimelightTracking limelightTrack;
 
     public MiniDash(HardwareMap hardwareMap){
         hubs = hardwareMap.getAll(LynxModule.class);
@@ -50,18 +52,20 @@ public class MiniDash {
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         robotMethods = new RobotMethods(intakeTransfer, shooter);
 
+        limelightTrack = new LimelightTracking(hardwareMap);
+
         Globals.FAILSAFE_MODE = false;
         follower = Constants.create(hardwareMap);
         follower.setPose(PoseStorage.lastPose);
-
     }
 
     public void initAuto(Pose pose){
-        intakeTransfer.rampaUp();
+        intakeTransfer.rampaUp(); limelightTrack.limelight.start();
         turret.updateTurret(pose.x(), pose.y(), pose.heading());
     }
 
     public void initTeleop(){
+        limelightTrack.limelight.shutdown();
         intakeTransfer.rampaUp();
     }
 
@@ -94,7 +98,7 @@ public class MiniDash {
 
     public void updateTelemetry(Telemetry telemetry) {
         Pose currentPose = follower.pose();
-        robotTelemetry.robot(telemetry, robotMethods.robotState, voltage);
+        robotTelemetry.robot(telemetry, robotMethods.robotState, voltage, limelightTrack);
         robotTelemetry.shooter(telemetry, "shooter_polen", shooter, currentPose);
         robotTelemetry.turret(telemetry, "turela_polen", turret);
         robotTelemetry.intakeTransfer(telemetry, intakeTransfer);

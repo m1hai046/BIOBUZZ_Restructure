@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.LimelightTracking;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.Turret;
 
@@ -15,12 +16,15 @@ public class RobotTelemetry {
     private final TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
     private final ElapsedTime loopTimer = new ElapsedTime();
 
-    public void robot(Telemetry telemetry, RobotMethods.RobotStates robotState, double batteryVoltage) {
+    public void robot(Telemetry telemetry, RobotMethods.RobotStates robotState, double batteryVoltage, LimelightTracking limelight) {
         telemetry.addLine("-------- ROBOT --------");
         telemetry.addData(" State", robotState);
         telemetry.addData(" Failsafe", Globals.FAILSAFE_MODE);
         telemetry.addData(" Alliance", Globals.alliance);
         telemetry.addData(" Battery", "%.2f V", batteryVoltage);
+
+        telemetry.addData("limelight state : ", limelight.limelight.isRunning());
+        telemetry.addData("limelight catch apriltag : ", limelight.checkApriltags());
 
         panels.addData("graph.battery", batteryVoltage);
     }
