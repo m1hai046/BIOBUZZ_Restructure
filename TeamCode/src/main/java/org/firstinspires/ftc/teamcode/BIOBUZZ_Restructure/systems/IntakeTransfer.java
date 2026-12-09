@@ -34,8 +34,8 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
 
 
     /// VARIABILE TRANSFER
-    public static double powTransferCollect = 0.5; /// gate  inchis
-    public static double powTransferShoot = 0.5;   ///gate deschis
+    public static double powTransferCollect = 0.45; /// gate  inchis
+    public static double powTransferShoot = 0.45;   ///gate deschis
     // powTransferCancel (-0.4) scos: nu era folosit, cancelShoot() oprește transferul (powOff)
 
     public IntakeTransfer(HardwareMap hardwareMap){
@@ -82,8 +82,8 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     public double getAmps() {
         return motorIntake.getCurrent(CurrentUnit.AMPS);
     }
-    public double getTicksIntake() { return motorIntake.getVelocity(); }
-    public double getTicksTransfer() { return motorTransfer.getVelocity(); }
+    public double velIntake() { return motorIntake.getVelocity(); }
+    public double velTransfer() { return motorTransfer.getVelocity(); }
 
 //    public boolean hasArtifact() {///de uitat la el ca nu e best practice
 //        if (!reset) {

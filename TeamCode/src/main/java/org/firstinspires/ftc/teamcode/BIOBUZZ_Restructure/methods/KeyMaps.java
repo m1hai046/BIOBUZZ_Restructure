@@ -71,21 +71,20 @@ public class KeyMaps {
         // reset pose
         if (cur1.dpad_down && !prev1.dpad_down) {
             robot.follower.setPose(PoseStorage.resetPose);
-            // robot.turret.resetTrim();
-            // robot.shooter.resetVelOffset();
+            robot.turret.angleOffset = 0;
+            robot.shooter.velOffset = 0;
         }
 
         // G2: offset uri
-        // if (cur2.b && !prev2.b) robot.shooter.addVelOffset(20);
-        // if (cur2.a && !prev2.a) robot.shooter.addVelOffset(-20);
-        // if (cur2.right_bumper && !prev2.right_bumper) robot.turret.addDegOffset(-1);
-        // if (cur2.left_bumper && !prev2.left_bumper)   robot.turret.addDegOffset(1);
+         if (cur2.dpad_up && !prev2.dpad_up) robot.shooter.velOffset += 20;
+         if (cur2.dpad_down && !prev2.dpad_down) robot.shooter.velOffset -=20;
+         if (cur2.right_bumper && !prev2.right_bumper) robot.turret.angleOffset -=1;
+         if (cur2.left_bumper && !prev2.left_bumper)   robot.turret.angleOffset +=1;
 
         if (robotM.robotState == RobotMethods.RobotStates.INTAKE && !gamepad1.isRumbling()){
             gamepad1.rumble(100);
         }
     }
-
 
     private boolean triggerPressed(double now, double before) {
         return now > triggerThreshold && before <= triggerThreshold;

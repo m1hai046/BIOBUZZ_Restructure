@@ -24,7 +24,7 @@ public class Drive {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                -gamepad1.right_stick_x * 0.9,
                 follower.pose().heading());
 
         follower.manual(powers);

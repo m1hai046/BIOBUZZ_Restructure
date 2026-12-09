@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto.solo;
+package org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.auto.A2_solo;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
@@ -10,7 +10,6 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.AutoCommands;
-import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.methods.RobotMethods;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Paths_Auto_Solo {

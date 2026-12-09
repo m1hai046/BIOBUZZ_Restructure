@@ -12,16 +12,39 @@ public class GoalPose {
     public static Pose infGoal = new Pose(60, 52);
     public static Pose supGoal = new Pose(61, 97);
     public static double goalDepth = 12.04, aimGain = 1.0, maxAimShift = 8.0;
+    public static double underHiveTop = 101, underHiveBottom = 48; ///sa nu traga de sub goal
+
+    public static double hiveTop = 98, hiveBottom = 51; ///sa ramana turela cu fata spre goal
 
     public static Pose getGoal(double y) {
         return (y < midLine) ? infGoal : supGoal;
     }
 
-    public static double getDistanceFromGoal(double x, double y, double heading, double offset) {
+    private static double aimY(double y) {
+        //if (!isUnderHive(y))
+            return y;
+        //return (y < midLine) ? hiveBottom : hiveTop;
+    }
 
+//    public static Pose getGoal(double y) {
+//        if (y < hiveBottom) {
+//            return infGoal;
+//        } else if (y >= hiveBottom && y < midLine) {
+//            return supGoal;
+//        } else if (y > midLine && y <= hiveTop) {
+//            return infGoal;
+//        }
+//        else return supGoal;
+//    }
+
+    public static boolean isUnderHive(double y) {
+        return y < underHiveTop && y > underHiveBottom;
+    }
+
+    public static double getDistanceFromGoal(double x, double y, double heading, double offset) {
         Pose goalPose = GoalPose.getGoal(y);
         double shooterWorldX = x + (offset * Math.cos(heading));
-        double shooterWorldY = y + (offset * Math.sin(heading));
+        double shooterWorldY = aimY(y) + (offset * Math.sin(heading));
         double aimX = goalPose.x() + getAimShift(shooterWorldX, shooterWorldY, goalPose);
         double aimY = goalPose.y();
         ///luam distanta de la goal
@@ -32,7 +55,7 @@ public class GoalPose {
         Pose goalPose = GoalPose.getGoal(y);
         double target_angle;
         double shooterWorldX = x + (offset * Math.cos(heading));
-        double shooterWorldY = y + (offset * Math.sin(heading));
+        double shooterWorldY = aimY(y) + (offset * Math.sin(heading));
         double aimX = goalPose.x() + getAimShift(shooterWorldX, shooterWorldY, goalPose);
         double aimY = goalPose.y();
         target_angle = Math.atan2(aimY - shooterWorldY, aimX - shooterWorldX);
