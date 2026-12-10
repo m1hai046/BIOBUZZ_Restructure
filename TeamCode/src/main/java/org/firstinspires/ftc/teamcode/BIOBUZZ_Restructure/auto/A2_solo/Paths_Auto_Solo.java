@@ -118,7 +118,7 @@ public class Paths_Auto_Solo {
                 ///AutoCommands.setState(RobotMethods.RobotStates.REVERSE),
                 AutoCommands.goTo(collectflower2p1()),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3500, 3800),
-                AutoCommands.rampaUp(),
+                AutoCommands.rampaUp(),///de pus sa nu se ridice rampa instant
                 AutoCommands.goTo(shootflower2()),
                 //shoot flower2
                 AutoCommands.shoot(),

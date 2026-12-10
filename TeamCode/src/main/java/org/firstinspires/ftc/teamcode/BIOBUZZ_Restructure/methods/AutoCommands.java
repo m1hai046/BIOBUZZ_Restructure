@@ -9,9 +9,11 @@ import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.roboti.MiniDash;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.Limelight;
 
 public class AutoCommands {
 
+    private static boolean hiveDetected = false;
     private static MiniDash robot;
     private static Follower follower;
     private static IntakeTransfer intake;
@@ -25,10 +27,7 @@ public class AutoCommands {
 
     }
 
-    public static Command setState(RobotMethods.RobotStates state) {
-        return instant(() -> robot.robotMethods.robotState = state);
-    }
-
+    ///start auto
     public static Command start(double waitMs) {
         return sequential(
                 instant(() -> {
@@ -40,6 +39,12 @@ public class AutoCommands {
         );
     }
 
+    ///State
+    public static Command setState(RobotMethods.RobotStates state) {
+        return instant(() -> robot.robotMethods.robotState = state);
+    }
+
+    ///systems
     public static Command rampaUp()   { return instant(() -> intake.rampaUp()); }
     public static Command rampaUpDelay(int n)   {
         return sequential(
@@ -47,7 +52,6 @@ public class AutoCommands {
             rampaUp()
     );
     }
-
 
     public static Command rampaDown() { return instant(() -> intake.rampaDown()); }
 
@@ -62,15 +66,19 @@ public class AutoCommands {
         );
     }
 
-    public static Command follow(Path path) {
-        return instant(() -> follower.follow(path));
-    }
 
+    ///offsets
     public static Command shooterOffset(int x){
         return instant(() -> robot.shooter.velOffset = x);
     }
     public static Command turretOffset(int x){
         return instant(() -> robot.turret.angleOffset = x);
+    }
+
+
+    /// follow
+    public static Command follow(Path path) {
+        return instant(() -> follower.follow(path));
     }
 
     public static Command goTo(Path path) {
@@ -99,6 +107,7 @@ public class AutoCommands {
     }
 
 
+    ///collect
     public static Command collect(Path path, boolean flower, double minMs) {
         return sequential(
                 instant(() -> {
@@ -119,4 +128,20 @@ public class AutoCommands {
                 waitMs(failsafeMs)
         );
     }
+
+    ///detect hive
+    public static Command detectHive(Limelight limelight, double timeoutMs) {
+        return sequential(
+                instant(() -> hiveDetected = false),
+                race(
+                        waitUntil(() -> {
+                            if (limelight.checkApriltags()) hiveDetected = true;
+                            return hiveDetected;
+                        }),
+                        waitMs(timeoutMs)
+                )
+        );
+    }
+
+    public static boolean hiveDetected() { return hiveDetected; }
 }
