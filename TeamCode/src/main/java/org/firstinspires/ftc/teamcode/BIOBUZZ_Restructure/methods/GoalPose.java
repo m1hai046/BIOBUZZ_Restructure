@@ -13,6 +13,7 @@ public class GoalPose {
     public static Pose supGoal = new Pose(61, 97);
     public static double goalDepth = 12.04, aimGain = 1.0, maxAimShift = 8.0;
     public static double underHiveTop = 101, underHiveBottom = 48; ///sa nu traga de sub goal
+    public static double worthShootingHiveTop = 101, worthShootingHiveBottom = 48; ///sa nu traga de sub goal
 
     public static double hiveTop = 98, hiveBottom = 51; ///sa ramana turela cu fata spre goal
 
@@ -21,24 +22,18 @@ public class GoalPose {
     }
 
     private static double aimY(double y) {
-        //if (!isUnderHive(y))
+        if (!worthShooting(y))
             return y;
-        //return (y < midLine) ? hiveBottom : hiveTop;
+        return (y < midLine) ? hiveBottom : hiveTop;
     }
 
-//    public static Pose getGoal(double y) {
-//        if (y < hiveBottom) {
-//            return infGoal;
-//        } else if (y >= hiveBottom && y < midLine) {
-//            return supGoal;
-//        } else if (y > midLine && y <= hiveTop) {
-//            return infGoal;
-//        }
-//        else return supGoal;
-//    }
 
     public static boolean isUnderHive(double y) {
         return y < underHiveTop && y > underHiveBottom;
+    }
+
+    public static boolean worthShooting(double y) {
+        return y < worthShootingHiveTop && y > worthShootingHiveBottom;
     }
 
     public static double getDistanceFromGoal(double x, double y, double heading, double offset) {
