@@ -89,6 +89,7 @@ public class MiniDash {
                 voltage,
                 turret.isReady()
         );
+        intakeTransfer.update(voltage);
         robotMethods.runStateMachine();
     }
 

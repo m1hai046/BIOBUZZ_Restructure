@@ -33,6 +33,7 @@ public class A3_failsafe_Paths {
     shootflower2,
     collectalliancepreload,
     collectalliancepreloadControl1,
+    collectalliancepreloadControl2,
     shootalliancepreload,
     park,
     parkControl1,
@@ -73,8 +74,9 @@ public class A3_failsafe_Paths {
 
 
         ///daca e jos facem restul de auto
-        collectalliancepreload = poseFactory.of(8, 96.9604, 91.8743);
-        collectalliancepreloadControl1 = poseFactory.of(8.8578, 70.7478, 0);
+        collectalliancepreload = poseFactory.of(7.5, 96.9604, 92.8394);
+        collectalliancepreloadControl1 = poseFactory.of(7, 70.7478, 0);
+        collectalliancepreloadControl2 = poseFactory.of(9.6257, 54.1016, 0);
         shootalliancepreload = poseFactory.of(37.3952, 23.3033, 111.7561);
         park = poseFactory.of(13.6833, 94.0291, 91.5892);
         parkControl1 = poseFactory.of(14.9548, 48.1994, 0);
@@ -130,11 +132,11 @@ public class A3_failsafe_Paths {
 
     ///daca e jos facem restul de auto
     public static Path collectalliancepreload() {
-        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreload).tangent();
+        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreloadControl2, collectalliancepreload).tangent();
     }
 
     public static Path shootalliancepreload() {
-        return Paths.line(collectalliancepreload, shootalliancepreload).reverseTangent();
+        return Paths.line(collectalliancepreload, shootalliancepreload).reverseTangent().with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
     public static Path park() {
@@ -165,7 +167,7 @@ public class A3_failsafe_Paths {
                 AutoCommands.start(2000),
                 AutoCommands.shoot(),
                 //collect garden
-                AutoCommands.collectWithFailsafe(collectgarden(), false, 3500, 3800),
+                AutoCommands.collectWithFailsafe(collectgarden(), false, 3300, 3500),
                 AutoCommands.goTo(shootgarden()),
                 //shoot garden
                 AutoCommands.shoot(),

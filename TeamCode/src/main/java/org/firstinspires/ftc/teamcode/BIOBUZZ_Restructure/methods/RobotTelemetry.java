@@ -64,7 +64,11 @@ public class RobotTelemetry {
         telemetry.addData(" Transfer pow", "%.2f", intakeTransfer.motorTransfer.getPower());
         telemetry.addData(" Flower (rampa jos)", intakeTransfer.flower);
         telemetry.addData(" vel intake", intakeTransfer.getVelIntake());
-        telemetry.addData(" vel transfer", intakeTransfer.getVelTransfer());
+        telemetry.addData(" current vel transfer", intakeTransfer.getVelTransfer());
+        telemetry.addData(" target vel transfer", intakeTransfer.getTargetVelTransfer());
+
+        panels.addData("graph.current vel transfer", intakeTransfer.getVelTransfer());
+        panels.addData("graph.target vel transfer", intakeTransfer.getTargetVelTransfer());
         // telemetry.addData(" Amps", "%.1f", intakeTransfer.getAmps());
     }
 
