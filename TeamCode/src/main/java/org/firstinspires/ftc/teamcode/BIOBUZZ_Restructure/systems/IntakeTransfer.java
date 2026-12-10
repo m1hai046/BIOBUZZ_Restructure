@@ -35,7 +35,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     /// VARIABILE AMPERAJ
     public boolean reset = true;
     public int confirmare = 0;
-    public static double thresholdAmps = 16;
+    public static double thresholdAmpsTrasfer = 6.7, thresholVelError = 300;
     public double targetVelocity, currentVelocity, nominalVoltage = 12.0, error;
     public static double kP = 0.0004, kV = 0.00036, kS = 0.17;
 
@@ -44,7 +44,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     //public static double powTransferCollect = 0.45; /// gate  inchis
     //public static double powTransferShoot = 0.45;   ///gate deschis
     ///
-    public static double velTransferCollect = 600, velTransferShoot = 700;
+    public static double velTransferCollect = 500, velTransferShoot = 600;
 
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MINT"));
@@ -58,7 +58,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
 
     public void update(double voltage){
         currentVelocity = motorTransfer.getVelocity();
-        if (targetVelocity == 0) { motorTransfer.setPower(0); return;}
+        if (targetVelocity == 0 ) { motorTransfer.setPower(0); return;}
 
         error = targetVelocity - currentVelocity;
         double voltageScaling = nominalVoltage / voltage;
@@ -90,6 +90,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
         targetVelocity = velOff;
     }
     public void reverse(){
+        reset = true;
         motorIntake.setPower(powReverse);
         //motorTransfer.setPower(powReverse);
         //motorIntake.setVelocity(velReverse);
@@ -97,6 +98,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
         targetVelocity = velReverse;
     }
     public void shoot(){
+        reset = true;
         motorIntake.setPower(powIntake);
         //motorTransfer.setPower(powTransferShoot);
         //motorIntake.setVelocity(velIntake);
@@ -122,8 +124,11 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
     }
 
     ///GETTERI
-    public double getAmps() {
+    public double getAmpsIntake() {
         return motorIntake.getCurrent(CurrentUnit.AMPS);
+    }
+    public double getAmpsTransfer() {
+        return motorTransfer.getCurrent(CurrentUnit.AMPS);
     }
     public double getVelIntake() { return motorIntake.getVelocity(); }
     public double getVelTransfer() { return motorTransfer.getVelocity(); }
@@ -135,7 +140,7 @@ public class IntakeTransfer {///mai e de adaugat rpm ul
 //            return false;
 //        }
 //        else {
-//            if (getAmps() > thresholdAmps) {
+//            if (getAmpsTransfer() > thresholdAmpsTrasfer && Math.abs(error) > thresholVelError) {
 //                confirmare++;
 //            } else {
 //                confirmare = 0;

@@ -128,7 +128,7 @@ public class MiniDash {
         shooterSettings.minHoodPos = 0.8;
         shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
         shooterSettings.minShooterVel = 1370.0;
-        shooterSettings.maxShooterVel = 1550.0;
+        shooterSettings.maxShooterVel = 1530.0;
 
         shooterSettings.failsafeVel = 1420.0;
         shooterSettings.failsafeHoodAngle = 0.8;
