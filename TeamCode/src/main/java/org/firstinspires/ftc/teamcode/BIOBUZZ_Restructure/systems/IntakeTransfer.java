@@ -37,8 +37,8 @@ public CachingDcMotorEx motorIntake, motorTransfer;
 
     /// VARIABILE TRANSFER
     public static double powTransferCollect = 0.45; /// gate  inchis
-    public static double powTransferShootHigh = 0.45;   ///gate deschis
-    public static double powTransferShootLow = 0.38;   ///gate deschis
+    public static double powTransferShootHigh = 0.5;   ///gate deschis
+    public static double powTransferShootLow = 0.43;   ///gate deschis
     public static double cycleTime = 800;
 
     private boolean during_shooting = false;
@@ -79,6 +79,10 @@ public CachingDcMotorEx motorIntake, motorTransfer;
     }
 
     public void shoot(){
+        if(!during_shooting){
+            timer.reset();
+        }
+
         during_shooting = true;
         motorIntake.setPower(powIntake);
 
