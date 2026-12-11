@@ -45,7 +45,7 @@ public class ShooterTest {
 
         s = new ShooterSettings();
         s.motorName = "MSHT"; s.gateName = "Gate"; s.hoodName = "Reglaj"; s.gateAnalogName = "GateA";
-        s.kP = 0.005; s.kV = 0.00036; s.kS = 0.12; s.maxErrorVel = 100; s.nominalVoltage = 12;
+        s.kP = 0.005; s.kF = 0.00036; s.maxErrorVel = 100; s.nominalVoltage = 12;
         s.gateOpen = GATE_OPEN; s.gateClosed = GATE_CLOSED;
         s.shootTimeMs = 800; s.cancelTimeMs = 300; s.openTimeoutMs = 1500;
         s.gateOpenVolts = GATE_OPEN_VOLTS; s.gateToleranceVolts = 0.1;

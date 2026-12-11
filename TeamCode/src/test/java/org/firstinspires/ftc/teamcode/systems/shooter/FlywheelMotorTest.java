@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shoote
 import org.junit.Before;
 import org.junit.Test;
 
-/// Controlul flywheel-ului: P + feedforward (kV, kS), scalare cu voltajul, clamp, isReady.
+/// Controlul flywheel-ului: P + feedforward (kF), scalare cu voltajul, clamp, isReady.
 public class FlywheelMotorTest {
 
     private static final double EPS = 1e-9;
@@ -30,8 +30,7 @@ public class FlywheelMotorTest {
         ShooterSettings s = new ShooterSettings();
         s.motorName = "MSHT";
         s.kP = 0.005;
-        s.kV = 0.00036;
-        s.kS = 0.12;
+        s.kF = 0.00036;
         s.maxErrorVel = 100;
         s.nominalVoltage = 12.0;
 

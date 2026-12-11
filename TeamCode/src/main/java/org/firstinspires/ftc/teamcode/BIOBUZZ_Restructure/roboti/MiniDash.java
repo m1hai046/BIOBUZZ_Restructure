@@ -110,9 +110,17 @@ public class MiniDash {
         shooterSettings.gateAnalogName = "Servo_gate_analog";
         shooterSettings.motorReversed = false;        // false->forward
 
-        shooterSettings.kP = 0.0045;
-        shooterSettings.kV = 0.00035;
-        shooterSettings.kS = 0.12;
+//        shooterSettings.kP = 0.008;
+//        shooterSettings.kI = 0.0;
+//        shooterSettings.kD = 0.00001;
+//        shooterSettings.kF = 0.00038;
+
+        shooterSettings.kP = 0.01;
+        shooterSettings.kI = 0.0;
+        shooterSettings.kD = 0.00001;
+        shooterSettings.kF = 0.00038;
+
+        shooterSettings.maxIntegral = 200;            // anti-windup (ticks/s * s); conteaza doar cu kI > 0
         shooterSettings.maxErrorVel = 100;            // SHOOT_TOLERANCE (ticks/s)
         shooterSettings.nominalVoltage = 12.0;
 

@@ -132,7 +132,7 @@ public class A3_failsafe_Paths {
 
     ///daca e jos facem restul de auto
     public static Path collectalliancepreload() {
-        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreloadControl2, collectalliancepreload).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreloadControl2, collectalliancepreload).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.7));
     }
 
     public static Path shootalliancepreload() {
@@ -166,6 +166,7 @@ public class A3_failsafe_Paths {
                 // preload shoot
                 AutoCommands.start(1800),
                 AutoCommands.shoot(),
+                AutoCommands.shooterOffset(30),
                 //collect garden
                 AutoCommands.collectWithFailsafe(collectgarden(), false, 3100, 3300),
                 AutoCommands.goTo(shootgarden()),
@@ -181,7 +182,7 @@ public class A3_failsafe_Paths {
                 ///AutoCommands.setState(RobotMethods.RobotStates.REVERSE),
                 AutoCommands.goTo(collectflower2p1()),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3000, 3200),
-                AutoCommands.rampaUp(),///de pus sa nu se ridice rampa instant
+                //AutoCommands.rampaUp(),///de pus sa nu se ridice rampa instant
                 AutoCommands.goTo(shootflower2()),
                 AutoCommands.detectHive(limelight, 1000),
                 conditional(AutoCommands::hiveDetected, trueCommand(), falseCommand())
