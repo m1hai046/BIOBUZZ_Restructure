@@ -89,7 +89,6 @@ public class MiniDash {
                 voltage,
                 turret.isReady()
         );
-        intakeTransfer.update(voltage);
         robotMethods.runStateMachine();
     }
 
@@ -111,13 +110,13 @@ public class MiniDash {
         shooterSettings.gateAnalogName = "Servo_gate_analog";
         shooterSettings.motorReversed = false;        // false->forward
 
-        shooterSettings.kP = 0.006;
-        shooterSettings.kV = 0.000345;
+        shooterSettings.kP = 0.0045;
+        shooterSettings.kV = 0.00035;
         shooterSettings.kS = 0.12;
         shooterSettings.maxErrorVel = 100;            // SHOOT_TOLERANCE (ticks/s)
         shooterSettings.nominalVoltage = 12.0;
 
-        shooterSettings.gateOpen = 0.86;
+        shooterSettings.gateOpen = 0.8;
         shooterSettings.gateClosed = 0.54;
         shooterSettings.shootTimeMs = 800;            // SHOOT_TIME
         shooterSettings.cancelTimeMs = 300;           // cancel shoot time
@@ -127,8 +126,8 @@ public class MiniDash {
 
         shooterSettings.minHoodPos = 0.8;
         shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
-        shooterSettings.minShooterVel = 1370.0;
-        shooterSettings.maxShooterVel = 1530.0;
+        shooterSettings.minShooterVel = 1340.0;
+        shooterSettings.maxShooterVel = 1560.0;
 
         shooterSettings.failsafeVel = 1420.0;
         shooterSettings.failsafeHoodAngle = 0.8;

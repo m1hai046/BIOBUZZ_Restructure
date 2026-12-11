@@ -132,11 +132,11 @@ public class A3_failsafe_Paths {
 
     ///daca e jos facem restul de auto
     public static Path collectalliancepreload() {
-        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreloadControl2, collectalliancepreload).tangent();
+        return Paths.curve(shootflower2, collectalliancepreloadControl1, collectalliancepreloadControl2, collectalliancepreload).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.5));
     }
 
     public static Path shootalliancepreload() {
-        return Paths.line(collectalliancepreload, shootalliancepreload).reverseTangent().with(Constants.foresightConfig.maxPathSpeed.at(0.5));
+        return Paths.line(collectalliancepreload, shootalliancepreload).reverseTangent();
     }
 
     public static Path park() {
@@ -164,15 +164,15 @@ public class A3_failsafe_Paths {
     public static Command update(Limelight limelight) {
         return sequential(
                 // preload shoot
-                AutoCommands.start(2000),
+                AutoCommands.start(1800),
                 AutoCommands.shoot(),
                 //collect garden
-                AutoCommands.collectWithFailsafe(collectgarden(), false, 3300, 3500),
+                AutoCommands.collectWithFailsafe(collectgarden(), false, 3100, 3300),
                 AutoCommands.goTo(shootgarden()),
                 //shoot garden
                 AutoCommands.shoot(),
                 //collect flower
-                AutoCommands.collectWithFailsafe(collectflower1(), true, 3000, 3200),
+                AutoCommands.collectWithFailsafe(collectflower1(), true, 2700, 2900),
                 AutoCommands.goTo(shootflower1()),
                 //shoot flower
                 AutoCommands.shoot(),
@@ -180,7 +180,7 @@ public class A3_failsafe_Paths {
                 ///de adaugat si testat reverse
                 ///AutoCommands.setState(RobotMethods.RobotStates.REVERSE),
                 AutoCommands.goTo(collectflower2p1()),
-                AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3500, 3800),
+                AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3000, 3200),
                 AutoCommands.rampaUp(),///de pus sa nu se ridice rampa instant
                 AutoCommands.goTo(shootflower2()),
                 AutoCommands.detectHive(limelight, 1000),
@@ -194,7 +194,7 @@ public class A3_failsafe_Paths {
     public static Command trueCommand() {
         return sequential(
                 AutoCommands.shoot(),
-                AutoCommands.collectWithFailsafe(collectalliancepreload(), false, 3500, 3800),
+                AutoCommands.collectWithFailsafe(collectalliancepreload(), false, 3800, 4000),
                 AutoCommands.goTo(shootalliancepreload()),
                 AutoCommands.shoot(),
                 AutoCommands.goTo(park())

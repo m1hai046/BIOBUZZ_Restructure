@@ -39,7 +39,7 @@ public class AutoCommands {
         );
     }
 
-    ///State
+    ///state
     public static Command setState(RobotMethods.RobotStates state) {
         return instant(() -> robot.robotMethods.robotState = state);
     }
