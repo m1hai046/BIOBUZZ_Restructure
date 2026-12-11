@@ -4,8 +4,10 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.opencv.core.Mat;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingDcMotorEx;
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;
@@ -35,7 +37,13 @@ public CachingDcMotorEx motorIntake, motorTransfer;
 
     /// VARIABILE TRANSFER
     public static double powTransferCollect = 0.45; /// gate  inchis
-    public static double powTransferShoot = 0.45;   ///gate deschis
+    public static double powTransferShootHigh = 0.45;   ///gate deschis
+    public static double powTransferShootLow = 0.38;   ///gate deschis
+    public static double cycleTime = 800;
+
+    private boolean during_shooting = false;
+    private ElapsedTime timer;
+
     // powTransferCancel (-0.4) scos: nu era folosit, cancelShoot() oprește transferul (powOff)
 
     public IntakeTransfer(HardwareMap hardwareMap){
@@ -44,26 +52,43 @@ public CachingDcMotorEx motorIntake, motorTransfer;
         rampa = new CachingServo(hardwareMap.get(Servo.class, "Rampa"));
         motorIntake.setDirection(CachingDcMotorEx.Direction.REVERSE);
         motorTransfer.setDirection(CachingDcMotorEx.Direction.FORWARD);
+
+        timer = new ElapsedTime();
     }
 
     ///METODE INTAKE TRANSFER
     public void collect(){
+        during_shooting = false;
         motorIntake.setPower(powIntake);
         motorTransfer.setPower(powTransferCollect);
     }
     public void off(){
+        during_shooting = false;
         motorIntake.setPower(powOff);
         motorTransfer.setPower(powOff);
     }
+
     public void reverse(){
+        during_shooting = false;
         motorIntake.setPower(powReverse);
         motorTransfer.setPower(powReverse);
     }
+
+    public double changeSpeed(double t){
+        return 0.995533 * Math.pow(0.0321597, t);
+    }
+
     public void shoot(){
+        during_shooting = true;
         motorIntake.setPower(powIntake);
-        motorTransfer.setPower(powTransferShoot);
+
+        double power = (this.powTransferShootLow +
+            (this.powTransferShootHigh - this.powTransferShootLow) * changeSpeed(changeSpeed(timer.milliseconds() / cycleTime))
+        );
+        motorTransfer.setPower(power);
     }
     public void cancelShoot(){
+        during_shooting = false;
         motorIntake.setPower(powIntakeCancel);
         motorTransfer.setPower(powOff);
     }
