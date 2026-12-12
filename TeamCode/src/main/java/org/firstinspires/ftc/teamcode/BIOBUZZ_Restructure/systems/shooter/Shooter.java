@@ -64,7 +64,7 @@ public class Shooter {
 
             case OPENING:
                 if (openTimedOut()) break; // flywheel/turela n-au fost gata la timp → renunță
-                if(flywheelMotor.isReady() && turretReady && !GoalPose.isUnderHive(y)){
+                if(flywheelMotor.isReady() && turretReady){
                         openGate();
                         shooterState = State.FEEDING;
                 }
@@ -118,7 +118,8 @@ public class Shooter {
 //    }
 
     public double optimalVelocity(double dist) {
-        double rpm = (((-0.000294515 * dist + 0.0442321) * dist - 2.35656) * dist + 57.23393) * dist + 862.22284;
+        double rpm = (((0.0005 * dist - 0.0783333) * dist + 4.55)
+                * dist - 111.16667) * dist + 2290;
         return Utils.clamp(rpm, settings.minShooterVel, settings.maxShooterVel);
     }
 

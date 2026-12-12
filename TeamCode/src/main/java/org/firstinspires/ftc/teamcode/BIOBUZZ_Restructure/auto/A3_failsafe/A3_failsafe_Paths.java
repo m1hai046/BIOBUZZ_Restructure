@@ -166,15 +166,18 @@ public class A3_failsafe_Paths {
                 // preload shoot
                 AutoCommands.start(1800),
                 AutoCommands.shoot(),
-                AutoCommands.shooterOffset(30),
+                AutoCommands.shooterOffset(20),
+                AutoCommands.turretOffset(3),
                 //collect garden
                 AutoCommands.collectWithFailsafe(collectgarden(), false, 3100, 3300),
                 AutoCommands.goTo(shootgarden()),
+                AutoCommands.shooterOffset(0),
                 //shoot garden
                 AutoCommands.shoot(),
                 //collect flower
                 AutoCommands.collectWithFailsafe(collectflower1(), true, 2700, 2900),
                 AutoCommands.goTo(shootflower1()),
+                AutoCommands.turretOffset(-6),
                 //shoot flower
                 AutoCommands.shoot(),
                 //collect flower2
@@ -183,6 +186,7 @@ public class A3_failsafe_Paths {
                 AutoCommands.goTo(collectflower2p1()),
                 AutoCommands.collectWithFailsafe(collectflower2p2(), true, 3000, 3200),
                 //AutoCommands.rampaUp(),///de pus sa nu se ridice rampa instant
+                AutoCommands.turretOffset(-9),
                 AutoCommands.goTo(shootflower2()),
                 AutoCommands.detectHive(limelight, 1000),
                 conditional(AutoCommands::hiveDetected, trueCommand(), falseCommand())
@@ -195,7 +199,7 @@ public class A3_failsafe_Paths {
     public static Command trueCommand() {
         return sequential(
                 AutoCommands.shoot(),
-                AutoCommands.collectWithFailsafe(collectalliancepreload(), false, 3800, 4000),
+                AutoCommands.collectWithFailsafe(collectalliancepreload(), false, 3300, 3500),
                 AutoCommands.goTo(shootalliancepreload()),
                 AutoCommands.shoot(),
                 AutoCommands.goTo(park())
