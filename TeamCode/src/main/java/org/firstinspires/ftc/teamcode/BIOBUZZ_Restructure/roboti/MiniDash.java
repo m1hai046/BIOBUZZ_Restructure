@@ -88,6 +88,7 @@ public class MiniDash {
                 voltage,
                 turret.isReady()
         );
+        intakeTransfer.update(voltage);
         robotMethods.runStateMachine();
     }
 
@@ -129,7 +130,7 @@ public class MiniDash {
 //        shooterSettings.minShooterVel = 1340.0;
 //        shooterSettings.maxShooterVel = 1560.0;
         shooterSettings.minShooterVel = 1400.0;
-        shooterSettings.maxShooterVel = 1570.0;
+        shooterSettings.maxShooterVel = 1550.0;
 
         shooterSettings.failsafeVel = 1420.0;
         shooterSettings.failsafeHoodAngle = 0.8;
