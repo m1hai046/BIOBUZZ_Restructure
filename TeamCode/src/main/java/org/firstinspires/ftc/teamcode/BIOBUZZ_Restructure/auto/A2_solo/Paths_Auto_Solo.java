@@ -106,6 +106,7 @@ public class Paths_Auto_Solo {
                 AutoCommands.goTo(shootgarden()),
                 //AutoCommands.turretOffset(-10),
                 //shoot garden
+                AutoCommands.shooterOffset(+12),
                 AutoCommands.shoot(),
                 //collect flower
                 AutoCommands.collectWithFailsafe(collectflower(), true, 3000, 3200),
