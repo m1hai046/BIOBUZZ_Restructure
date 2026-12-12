@@ -146,6 +146,10 @@ public class Shooter {
         return Math.abs(gate_encoder.getVoltage() - settings.gateOpenVolts) < settings.gateToleranceVolts;
     }
 
+    public boolean isGateClosed() {
+        return Math.abs(gate_encoder.getVoltage() - settings.gateClosedVolts) < settings.gateToleranceVolts;
+    }
+
     /// plasa de siguranta: daca OPENING+FEEDING dureaza prea mult, inchide gate-ul si revine in RUNNING
     private boolean openTimedOut() {
         if (openTimer.milliseconds() > settings.openTimeoutMs) {

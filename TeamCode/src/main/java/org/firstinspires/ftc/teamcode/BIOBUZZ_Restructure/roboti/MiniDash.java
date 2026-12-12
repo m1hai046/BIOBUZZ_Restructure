@@ -53,7 +53,6 @@ public class MiniDash {
         Globals.FAILSAFE_MODE = false;
         follower = Constants.create(hardwareMap);
         follower.setPose(PoseStorage.lastPose);
-
     }
 
     public void initAuto(Pose pose){
@@ -122,6 +121,7 @@ public class MiniDash {
         shooterSettings.cancelTimeMs = 300;           // cancel shoot time
         shooterSettings.openTimeoutMs = 1500;         // max OPENING+FEEDING, apoi renunta (de tunat)
         shooterSettings.gateOpenVolts = 2.015;
+        shooterSettings.gateClosedVolts = 1.610f; /// at closing ///
         shooterSettings.gateToleranceVolts = 0.1;       // de măsurat (ex. 0.1)
 
         shooterSettings.minHoodPos = 0.8;

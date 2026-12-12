@@ -164,15 +164,17 @@ public class A3_failsafe_Paths {
     public static Command update(Limelight limelight) {
         return sequential(
                 // preload shoot
-                AutoCommands.start(1800),
-                AutoCommands.shoot(),
                 AutoCommands.shooterOffset(20),
                 AutoCommands.turretOffset(3),
+                AutoCommands.start(1800),
+                AutoCommands.shoot(),
                 //collect garden
                 AutoCommands.collectWithFailsafe(collectgarden(), false, 3100, 3300),
                 AutoCommands.goTo(shootgarden()),
                 AutoCommands.shooterOffset(0),
                 //shoot garden
+                AutoCommands.turretOffset(-1),
+                AutoCommands.shooterOffset(-8),
                 AutoCommands.shoot(),
                 //collect flower
                 AutoCommands.collectWithFailsafe(collectflower1(), true, 2700, 2900),
@@ -208,8 +210,10 @@ public class A3_failsafe_Paths {
     public static Command falseCommand() {
         return sequential(
                 AutoCommands.goTo(shootflowerfailsafe()),
+                AutoCommands.shooterOffset(+12),
+                AutoCommands.turretOffset(-1),
                 AutoCommands.shoot(),
-                AutoCommands.goTo(park1failsafe()),
+                // AutoCommands.goTo(park1failsafe()),
                 AutoCommands.goTo(park2failsafe())
         );
     }
