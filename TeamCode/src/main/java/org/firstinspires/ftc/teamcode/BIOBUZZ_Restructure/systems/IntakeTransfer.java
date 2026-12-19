@@ -37,7 +37,7 @@ public CachingDcMotorEx motorIntake, motorTransfer;
     public int confirmare = 0;
     public static double thresholdAmps = 16;
     public double targetVelocity, currentVelocity, nominalVoltage = 12.0, error;
-    public static double kP = 0.0004, kV = 0.00036, kS = 0.17;
+    public static double kP = 0.0005, kV = 0.00038, kS = 0.15;
 
 
     /// VARIABILE TRANSFER
