@@ -110,9 +110,17 @@ public class MiniDash {
         shooterSettings.gateAnalogName = "Servo_gate_analog";
         shooterSettings.motorReversed = false;        // false->forward
 
-        shooterSettings.kP = 0.0065;
-        shooterSettings.kV = 0.000355;
-        shooterSettings.kS = 0.1;
+//        shooterSettings.kP = 0.008;
+//        shooterSettings.kI = 0.0;
+//        shooterSettings.kD = 0.00001;
+//        shooterSettings.kF = 0.00038;
+
+        shooterSettings.kP = 0.005;
+        shooterSettings.kI = 0.0;
+        shooterSettings.kD = 0.000003;
+        shooterSettings.kF = 0.00044;
+
+        shooterSettings.maxIntegral = 200;            // anti-windup (ticks/s * s); conteaza doar cu kI > 0
         shooterSettings.maxErrorVel = 100;            // SHOOT_TOLERANCE (ticks/s)
         shooterSettings.nominalVoltage = 12.0;
 
@@ -122,13 +130,13 @@ public class MiniDash {
         shooterSettings.cancelTimeMs = 300;           // cancel shoot time
         shooterSettings.openTimeoutMs = 1500;         // max OPENING+FEEDING, apoi renunta (de tunat)
         shooterSettings.gateOpenVolts = 2.015;
-        shooterSettings.gateClosedVolts = 1.610f; /// at closing ///
+        shooterSettings.gateClosedVolts = 1.610; /// at closing ///
         shooterSettings.gateToleranceVolts = 0.1;       // de măsurat (ex. 0.1)
 
         shooterSettings.minHoodPos = 0.8;
         shooterSettings.maxHoodPos = 0.8;             // în sezon min = max = 0.8 (hood fix)
-        shooterSettings.minShooterVel = 1400.0;
-        shooterSettings.maxShooterVel = 1550.0;
+        shooterSettings.minShooterVel = 1470.0;
+        shooterSettings.maxShooterVel = 1660.0;
 
         shooterSettings.failsafeVel = 1460.0;
         shooterSettings.failsafeHoodAngle = 0.8;
