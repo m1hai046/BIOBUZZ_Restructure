@@ -112,15 +112,13 @@ public class Shooter {
 
 
     /// astia de modif ca sunt la fel mereu (asta pt 2 shootere)
-
-
 //    public double optimalVelocity(double dist) {
-//        double rpm = (((-0.0000847896 * dist + 0.005927) * dist + 0.197225) * dist - 15.70664) * dist + 1601.07507;
+//        double rpm = (((-0.000266667 * dist + 0.038) * dist - 1.52333) * dist + 11.7) * dist + 1690.0;
 //        return Utils.clamp(rpm, settings.minShooterVel, settings.maxShooterVel);
 //    }
 
     public double optimalVelocity(double dist) {
-        double rpm = (((-0.000266667 * dist + 0.038) * dist - 1.52333) * dist + 11.7) * dist + 1690.0;
+        double rpm = (((-0.000466667 * dist + 0.089) * dist - 5.95333) * dist + 168.1) * dist - 230.0;
         return Utils.clamp(rpm, settings.minShooterVel, settings.maxShooterVel);
     }
 

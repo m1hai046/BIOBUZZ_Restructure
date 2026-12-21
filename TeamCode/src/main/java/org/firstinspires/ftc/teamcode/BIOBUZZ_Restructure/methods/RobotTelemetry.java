@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.FlywheelMotor;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.shooter.Shooter;
 import org.firstinspires.ftc.teamcode.BIOBUZZ_Restructure.systems.turret.Turret;
 
@@ -30,10 +31,12 @@ public class RobotTelemetry {
                 pose.x(), pose.y(), pose.heading(), shooter.settings.shooterOffset);
         double vel = shooter.flywheelMotor.getVelocity();
         double target = shooter.flywheelMotor.getTargetVelocity();
+        double pow = FlywheelMotor.getPow();
 
         telemetry.addLine("-------- SHOOTER " + name + " --------");
         telemetry.addData(" State", shooter.getState());
         telemetry.addData(" Vel / target", "%.0f / %.0f (ready %b)", vel, target, shooter.flywheelMotor.isReady());
+        telemetry.addData("pow", pow);
         telemetry.addData(" Hood", "%.3f", shooter.hoodAngle);
         telemetry.addData(" Distance", "%.1f", distance);
         telemetry.addData(" Gate volts", "%.3f (open %b)", shooter.getGateVoltage(), shooter.isGateOpen());
@@ -44,6 +47,7 @@ public class RobotTelemetry {
 
         panels.addData("graph.shooter" + name + ".target", target);
         panels.addData("graph.shooter" + name + ".actual", vel);
+        panels.addData("graph.pow", pow);
     }
 
     public void turret(Telemetry telemetry, String name, Turret turret) {
