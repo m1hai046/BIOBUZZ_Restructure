@@ -44,7 +44,7 @@ public CachingDcMotorEx motorIntake, motorTransfer;
     //public static double powTransferCollect = 0.45; /// gate  inchis
     //public static double powTransferShoot = 0.45;   ///gate deschis
     ///
-    public static double velTransferCollect = 600, velTransferShoot = 600;
+    public static double velTransferCollect = 600, velTransferShoot = 1000;
 
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class,"MINT"));
